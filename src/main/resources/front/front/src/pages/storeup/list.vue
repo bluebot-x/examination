@@ -26,7 +26,7 @@
     <el-pagination
       background
       id="pagination" class="pagination"
-      :pager-count="7"
+      :pager-count="5"
       :page-size="pageSize"
       :page-sizes="pageSizes"
 	  prev-text="<"
@@ -34,7 +34,7 @@
       :hide-on-single-page="false"
       :layout='["prev","pager","next"].join()'
       :total="total"
-      :style='{"padding":"0","margin":"10px auto","whiteSpace":"nowrap","color":"#333","textAlign":"center","width":"1200px","fontWeight":"500"}'
+      :style='{"padding":"0","margin":"10px auto","whiteSpace":"nowrap","color":"#333","textAlign":"center","width":"100%","maxWidth":"100vw","fontWeight":"500"}'
       @current-change="curChange"
       @prev-click="prevClick"
       @next-click="nextClick"
@@ -324,4 +324,172 @@
 				text-align: center;
 				height: 28px;
 			}
+
+	// H5移动端适配
+	@media (max-width: 768px) {
+		// 整体容器
+		div[style*="width:80%"] {
+			width: 95% !important;
+			padding: 10px !important;
+			margin: 5px auto !important;
+		}
+
+		// 返回按钮
+		.el-button[style*="width:40%"] {
+			width: 100px !important;
+			height: 36px !important;
+			line-height: 36px !important;
+			font-size: 13px !important;
+			margin-bottom: 15px !important;
+		}
+
+		// 标题
+		.section-title {
+			font-size: 16px !important;
+			line-height: 44px !important;
+			margin-bottom: 15px !important;
+		}
+
+		// 搜索表单
+		.formSearch {
+			text-align: center !important;
+			margin-bottom: 15px !important;
+
+			.el-form-item {
+				margin-bottom: 10px !important;
+
+				.el-input {
+					width: 200px !important;
+				}
+
+				.el-button {
+					padding: 8px 16px !important;
+					font-size: 13px !important;
+				}
+			}
+		}
+
+		// 卡片网格 - 移动端改为2列
+		.el-row {
+			.el-col-6 {
+				width: 48% !important;
+				margin: 1% !important;
+			}
+
+			.el-card {
+				margin-bottom: 15px !important;
+
+				.image {
+					height: 150px !important;
+				}
+
+				div[style*="padding: 14px"] {
+					padding: 10px !important;
+					font-size: 13px !important;
+					line-height: 1.3 !important;
+				}
+			}
+		}
+
+		// 分页器移动端优化
+		#pagination.el-pagination {
+			/deep/ .el-pager {
+				.number {
+					margin: 0 2px !important;
+					padding: 0 6px !important;
+					min-width: 28px !important;
+					height: 28px !important;
+					line-height: 28px !important;
+					font-size: 12px !important;
+				}
+			}
+
+			/deep/ .btn-prev, /deep/ .btn-next {
+				min-width: 28px !important;
+				height: 28px !important;
+				line-height: 28px !important;
+				font-size: 12px !important;
+				margin: 0 2px !important;
+			}
+
+			/deep/ .btn-prev:disabled, /deep/ .btn-next:disabled {
+				min-width: 28px !important;
+				height: 28px !important;
+				line-height: 28px !important;
+			}
+
+			/deep/ .el-pagination__total {
+				font-size: 11px !important;
+				margin: 0 5px 0 0 !important;
+			}
+		}
+	}
+
+	@media (max-width: 480px) {
+		// 超小屏幕 - 单列显示
+		div[style*="width:80%"] {
+			width: 98% !important;
+			padding: 8px !important;
+		}
+
+		.formSearch {
+			.el-form-item {
+				display: block !important;
+				text-align: center !important;
+
+				.el-input {
+					width: 180px !important;
+					margin-bottom: 8px !important;
+				}
+
+				.el-button {
+					width: 120px !important;
+				}
+			}
+		}
+
+		.el-row {
+			.el-col-6 {
+				width: 98% !important;
+				margin: 1% !important;
+			}
+
+			.el-card {
+				.image {
+					height: 120px !important;
+				}
+
+				div[style*="padding: 14px"] {
+					padding: 8px !important;
+					font-size: 12px !important;
+				}
+			}
+		}
+
+		#pagination.el-pagination {
+			/deep/ .el-pager {
+				.number {
+					min-width: 24px !important;
+					height: 24px !important;
+					line-height: 24px !important;
+					font-size: 11px !important;
+					margin: 0 1px !important;
+					padding: 0 4px !important;
+				}
+			}
+
+			/deep/ .btn-prev, /deep/ .btn-next {
+				min-width: 24px !important;
+				height: 24px !important;
+				line-height: 24px !important;
+				font-size: 11px !important;
+			}
+
+			/deep/ .btn-prev:disabled, /deep/ .btn-next:disabled {
+				min-width: 24px !important;
+				height: 24px !important;
+				line-height: 24px !important;
+			}
+		}
+	}
 </style>

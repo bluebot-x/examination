@@ -1,31 +1,31 @@
 <template>
 <div>
-	<div class="container" :style='{"minHeight":"100vh","alignItems":"center","background":"url(http://codegen.caihongy.cn/20240120/3318cc48d6924b90b147f2fd813c5e94.png)","display":"flex","width":"100%","backgroundSize":"100% 100%","backgroundPosition":"center center","backgroundRepeat":"no-repeat","justifyContent":"center"}'>
-		<el-form ref="loginForm" :model="loginForm" class="login-form" :rules="rules">
+	<div class="mobile-login-container">
+		<el-form ref="loginForm" :model="loginForm" class="mobile-login-form" :rules="rules">
 			<div v-if="false" :style='{"margin":"0 0 10px 0","color":"rgba(64, 158, 255, 1)","textAlign":"center","width":"100%","lineHeight":"44px","fontSize":"20px","textShadow":"4px 4px 2px rgba(64, 158, 255, .5)"}'>USER / LOGIN</div>
-			<div v-if="true" :style='{"margin":"0 auto 60px","color":"#fff","textAlign":"center","width":"80%","lineHeight":"44px","fontSize":"32px","textShadow":"none","order":"1"}'>在线考试管理系统登录</div>
-			<el-form-item v-if="loginType==1" class="list-item" :style='{"width":"90%","margin":"0 auto 30px","order":"2"}' prop="username">
-				<div v-if="true" :style='{"width":"100%","lineHeight":"1.5","fontSize":"14px","color":"#fff","marginBottom":"8px"}'>账号：</div>
-				<input :style='{"border":"2px solid #FE6917","padding":"0 15px","boxShadow":"none","outline":"0","color":"#000","outlineOffset":"0","borderRadius":"8px","width":"100%","fontSize":"16px","height":"50px"}' v-model="loginForm.username" placeholder="请输入账户">
+			<div class="mobile-title">在线考试管理系统登录</div>
+			<el-form-item v-if="loginType==1" class="mobile-form-item" prop="username">
+				<div class="mobile-label">账号：</div>
+				<input class="mobile-input" v-model="loginForm.username" placeholder="请输入账户">
 			</el-form-item>
-			<el-form-item v-if="loginType==1" class="list-item" :style='{"width":"90%","margin":"0 auto 30px","order":"2"}' prop="password">
-				<div v-if="true" :style='{"width":"100%","lineHeight":"1.5","fontSize":"14px","color":"#fff","marginBottom":"8px"}'>密码：</div>
-				<input :style='{"border":"2px solid #FE6917","padding":"0 15px","boxShadow":"none","outline":"0","color":"#000","outlineOffset":"0","borderRadius":"8px","width":"100%","fontSize":"16px","height":"50px"}' v-model="loginForm.password" placeholder="请输入密码" type="password">
+			<el-form-item v-if="loginType==1" class="mobile-form-item" prop="password">
+				<div class="mobile-label">密码：</div>
+				<input class="mobile-input" v-model="loginForm.password" placeholder="请输入密码" type="password">
 			</el-form-item>
 
-			<el-form-item class="list-type select" :style='{"width":"90%","margin":"0 auto 30px","order":"2"}' v-if="roles.length>1">
+			<el-form-item class="mobile-select-item" v-if="roles.length>1">
 			  <el-select v-model="loginForm.tableName" placeholder="请选择角色" @change="selectChange">
 				<el-option v-for="item,index in roles" :key="index" :label="item.roleName" :value="item.tableName" />
 			  </el-select>
 			</el-form-item>
 
 
-			<el-form-item class="list-btn" :style='{"width":"90%","margin":"20px auto 30px","order":"4"}'>
-				<el-button v-if="loginType==1" :style='{"border":"0","cursor":"pointer","padding":"0 24px","margin":"0","outline":"none","color":"#fff","borderRadius":"8px","background":"#FE6917","width":"100%","fontSize":"18px","height":"50px"}' @click="submitForm('loginForm')">登录</el-button>
+			<el-form-item class="mobile-btn-item">
+				<el-button v-if="loginType==1" class="mobile-login-btn" @click="submitForm('loginForm')">登录</el-button>
 				<el-button v-if="loginType==1" :style='{"border":"0","cursor":"pointer","padding":"0 24px","margin":"0 5px","outline":"none","color":"#fff","borderRadius":"4px","background":"rgba(64, 158, 255, 1)","display":"none","width":"auto","fontSize":"14px","height":"44px"}' @click="resetForm('loginForm')">重置</el-button>
 			</el-form-item>
-			<div :style='{"width":"90%","padding":"0","margin":"0 auto","order":"5","textAlign":"center"}'>
-			<router-link :style='{"cursor":"pointer","border":"1px solid #fff","margin":"0 5px","color":"#fff","borderRadius":"6px","textAlign":"center","background":"rgba(255,255,255,0.1)","display":"inline-block","padding":"8px 15px","fontSize":"12px","textDecoration":"none","lineHeight":"1"}' :to="{path: '/register', query: {role: item.tableName,pageFlag:'register'}}" v-if="item.hasFrontRegister=='是'" v-for="(item, index) in roles" :key="index">注册{{item.roleName.replace('注册','')}}</router-link>
+			<div class="mobile-register-links">
+			<router-link class="mobile-register-link" :to="{path: '/register', query: {role: item.tableName,pageFlag:'register'}}" v-if="item.hasFrontRegister=='是'" v-for="(item, index) in roles" :key="index">注册{{item.roleName.replace('注册','')}}</router-link>
 			</div>
 			<div class="idea1" :style='{"width":"100%","background":"red","display":"none","height":"40px"}'></div>
 			<div class="idea2" :style='{"width":"100%","background":"blue","display":"none","height":"40px"}'></div>
@@ -185,12 +185,20 @@ export default {
 </script>
 
 <style rel="stylesheet/scss" lang="scss" scoped>
-	.container {
-		position: relative;
-		background: url(http://codegen.caihongy.cn/20240120/3318cc48d6924b90b147f2fd813c5e94.png);
-		padding: 20px;
+	// H5移动端适配 - 保持原有橙色风格
+	.mobile-login-container {
+		min-height: 100vh;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 4vw;
+		background: url('http://codegen.caihongy.cn/20240120/3318cc48d6924b90b147f2fd813c5e94.png');
+		background-size: 100% 100%;
+		background-position: center center;
+		background-repeat: no-repeat;
+		width: 100%;
 
-		.login-form {
+		.mobile-login-form {
 			padding: 40px 20px;
 			box-shadow: 0 4px 20px rgba(0,0,0,0.1);
 			margin: 0 auto;
@@ -199,52 +207,55 @@ export default {
 			display: flex;
 			justify-content: center;
 			border-radius: 10px;
-			background: url(http://codegen.caihongy.cn/20240119/df513d605d3540b9a5097d15fe61b7f0.png);
+			background: url('http://codegen.caihongy.cn/20240119/df513d605d3540b9a5097d15fe61b7f0.png');
 			background-size: cover;
 			background-repeat: no-repeat;
 			max-width: 400px;
 			width: 100%;
 			min-height: 500px;
-		}
 
-		.el-form-item {
-		  & /deep/ .el-form-item__content {
-		    width: 100%;
-		  }
-		}
+			.mobile-title {
+				margin: 0 auto 60px;
+				color: #fff;
+				text-align: center;
+				width: 80%;
+				line-height: 44px;
+				font-size: 32px;
+				text-shadow: none;
+				order: 1;
+			}
 
-		.list-item /deep/ .el-form-item__content {
-			display: flex;
-			flex-direction: column;
-		}
+			.mobile-form-item,
+			.mobile-select-item {
+				width: 90%;
+				margin: 0 auto 30px;
+				order: 2;
 
-		.list-code /deep/ .el-form-item__content {
-			display: flex;
-			flex-direction: column;
-		}
+				/deep/ .el-form-item__content {
+					display: flex;
+					flex-direction: column;
+				}
+			}
 
-		.list-type /deep/ .el-form-item__content {
-			display: flex;
-		}
+			.mobile-label {
+				width: 100%;
+				line-height: 1.5;
+				font-size: 14px;
+				color: #fff;
+				margin-bottom: 8px;
+			}
 
-		.list-btn /deep/ .el-form-item__content {
-			display: flex;
-			justify-content: center;
-		}
-
-		.list-item {
-			input {
+			.mobile-input {
 				border: 2px solid #FE6917;
-				border-radius: 8px;
-				padding: 15px;
+				padding: 0 15px;
 				box-shadow: none;
 				outline: 0;
 				color: #000;
+				outline-offset: 0;
+				border-radius: 8px;
 				width: 100%;
 				font-size: 16px;
-				outline-offset: 0;
 				height: 50px;
-				margin-top: 8px;
 
 				&::placeholder {
 					color: #999;
@@ -252,117 +263,137 @@ export default {
 				}
 			}
 
-			div {
-				margin-bottom: 5px !important;
-				width: 100% !important;
-				line-height: 1.4 !important;
-				font-size: 14px !important;
-				font-weight: 500;
+			// Element UI 组件样式覆盖 - 保持原有风格
+			/deep/ .el-select {
+				width: 100%;
+
+				.el-input__inner {
+					border: 2px solid #FE6917;
+					border-radius: 8px;
+					padding: 15px;
+					box-shadow: none;
+					margin: 0;
+					color: #000;
+					width: 100%;
+					font-size: 16px;
+					height: 50px;
+				}
 			}
-		}
 
-		.list-item /deep/ .el-input .el-input__inner {
-			border: 2px solid #FE6917;
-			border-radius: 8px;
-			padding: 15px;
-			box-shadow: none;
-			outline: 0;
-			color: #000;
-			width: 100%;
-			font-size: 16px;
-			outline-offset: 0;
-			height: 50px;
-		}
+			.mobile-btn-item {
+				width: 90%;
+				margin: 20px auto 30px;
+				order: 4;
 
-		.list-code /deep/ .el-input .el-input__inner {
-			border: 2px solid #FE6917;
-			border-radius: 8px;
-			padding: 15px;
-			outline: none;
-			margin: 0;
-			color: #000;
-			display: block;
-			width: 100%;
-			font-size: 16px;
-			height: 50px;
-		}
+				/deep/ .el-form-item__content {
+					display: flex;
+					justify-content: center;
+				}
+			}
 
-		// select
-		.list-type.select .el-select /deep/ .el-input__inner {
-			border: 2px solid #FE6917;
-			border-radius: 8px;
-			padding: 15px;
-			box-shadow: none;
-			margin: 0;
-			color: #000;
-			width: 100%;
-			font-size: 16px;
-			height: 50px;
-		}
+			.mobile-login-btn {
+				border: 0;
+				cursor: pointer;
+				padding: 0 24px;
+				margin: 0;
+				outline: none;
+				color: #fff;
+				border-radius: 8px;
+				background: #FE6917;
+				width: 100%;
+				font-size: 18px;
+				height: 50px;
+				font-weight: 600;
+			}
 
-		.list-btn {
-			.el-button {
-				margin: 0 !important;
-				width: 100% !important;
-				border-radius: 8px !important;
-				height: 50px !important;
-				font-size: 18px !important;
-				font-weight: 600 !important;
+			.mobile-register-links {
+				width: 90%;
+				padding: 0;
+				margin: 0 auto;
+				order: 5;
+				text-align: center;
+
+				.mobile-register-link {
+					cursor: pointer;
+					border: 1px solid #fff;
+					margin: 0 5px;
+					color: #fff;
+					border-radius: 6px;
+					text-align: center;
+					background: rgba(255,255,255,0.1);
+					display: inline-block;
+					padding: 8px 15px;
+					font-size: 12px;
+					text-decoration: none;
+					line-height: 1;
+					min-height: 44px;
+					align-items: center;
+					justify-content: center;
+				}
 			}
 		}
 	}
 
-	// 移动端适配
+	// H5移动端尺寸适配
 	@media (max-width: 768px) {
-		.container {
+		.mobile-login-container {
 			padding: 10px;
 
-			.login-form {
+			.mobile-login-form {
 				padding: 30px 15px;
 				margin: 0 10px;
 				max-width: 100%;
 				min-height: 400px;
-			}
 
-			.list-item {
-				margin-bottom: 20px !important;
+				.mobile-title {
+					font-size: 28px;
+					margin-bottom: 30px;
+					line-height: 1.3;
+				}
 
-				input, /deep/ .el-input .el-input__inner {
+				.mobile-form-item,
+				.mobile-select-item {
+					margin-bottom: 20px;
+				}
+
+				.mobile-input {
 					height: 45px;
 					font-size: 16px;
 					padding: 12px;
 				}
 
-				div {
-					font-size: 14px !important;
+				/deep/ .el-select .el-input__inner {
+					height: 45px;
+					font-size: 16px;
+					padding: 12px;
 				}
-			}
 
-			.list-type.select .el-select /deep/ .el-input__inner {
-				height: 45px;
-				font-size: 16px;
-				padding: 12px;
-			}
+				.mobile-login-btn {
+					height: 45px;
+					font-size: 16px;
+				}
 
-			.list-btn .el-button {
-				height: 45px !important;
-				font-size: 16px !important;
+				.mobile-label {
+					font-size: 14px;
+				}
 			}
 		}
 	}
 
 	@media (max-width: 480px) {
-		.container {
-			.login-form {
+		.mobile-login-container {
+			.mobile-login-form {
 				padding: 20px 10px;
-			}
 
-			div[style*="fontSize:32px"] {
-				font-size: 24px !important;
-				line-height: 1.3 !important;
-				margin-bottom: 30px !important;
+				.mobile-title {
+					font-size: 24px;
+					line-height: 1.3;
+					margin-bottom: 30px;
+				}
 			}
 		}
 	}
+
+</style>
 
 </style>

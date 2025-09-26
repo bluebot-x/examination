@@ -50,7 +50,7 @@
     <el-pagination
       background
       id="pagination" class="pagination"
-      :pager-count="7"
+      :pager-count="5"
       :page-size="pageSize"
       :page-sizes="pageSizes"
       prev-text="<"
@@ -58,7 +58,7 @@
       :hide-on-single-page="false"
       :layout='["prev","pager","next"].join()'
       :total="total"
-      :style='{"padding":"0","margin":"10px auto","whiteSpace":"nowrap","color":"#333","textAlign":"center","width":"1200px","fontWeight":"500"}'
+      :style='{"padding":"0","margin":"10px auto","whiteSpace":"nowrap","color":"#333","textAlign":"center","width":"100%","maxWidth":"100vw","fontWeight":"500"}'
       @current-change="curChange"
       @prev-click="prevClick"
       @next-click="nextClick"
@@ -164,6 +164,154 @@
   	  	line-height: 28px;
   	  	height: 28px;
   	  }
+
+  // H5移动端适配
+  @media (max-width: 768px) {
+    // 整体容器
+    div[style*="width:80%"] {
+      width: 95% !important;
+      padding: 10px !important;
+      margin: 5px auto !important;
+    }
+
+    // 返回按钮
+    .el-button[style*="width:40%"] {
+      width: 100px !important;
+      height: 36px !important;
+      line-height: 36px !important;
+      font-size: 13px !important;
+      margin-bottom: 15px !important;
+    }
+
+    // 标题
+    .section-title {
+      font-size: 16px !important;
+      line-height: 44px !important;
+      margin-bottom: 15px !important;
+    }
+
+    // 表格适配 - 错题本表格列较多，需要特殊处理
+    .el-table {
+      font-size: 11px !important;
+
+      .el-table__header th {
+        padding: 6px 2px !important;
+        font-size: 11px !important;
+        line-height: 1.2 !important;
+      }
+
+      .el-table__body td {
+        padding: 6px 2px !important;
+        font-size: 11px !important;
+        line-height: 1.3 !important;
+        word-break: break-all !important;
+      }
+
+      .el-tag {
+        font-size: 10px !important;
+        padding: 1px 4px !important;
+        height: auto !important;
+        line-height: 1.1 !important;
+      }
+
+      // 试题列隐藏部分文本
+      .el-table-column[prop="questionname"] .cell {
+        max-width: 80px !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+      }
+
+      // 答案列优化
+      .el-table-column[prop="right"] .cell,
+      .el-table-column[prop="myanswer"] .cell {
+        max-width: 60px !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+      }
+    }
+
+    // 分页器移动端优化
+    #pagination.el-pagination {
+      .el-pager {
+        li {
+          min-width: 28px !important;
+          height: 28px !important;
+          line-height: 28px !important;
+          font-size: 12px !important;
+          margin: 0 2px !important;
+        }
+      }
+
+      /deep/ .btn-prev, /deep/ .btn-next {
+        min-width: 28px !important;
+        height: 28px !important;
+        line-height: 28px !important;
+        font-size: 12px !important;
+        margin: 0 2px !important;
+      }
+
+      /deep/ .el-pagination__total {
+        font-size: 11px !important;
+        margin: 0 5px 0 0 !important;
+      }
+    }
+  }
+
+  @media (max-width: 480px) {
+    // 超小屏幕 - 严重压缩表格显示
+    div[style*="width:80%"] {
+      width: 98% !important;
+      padding: 8px !important;
+    }
+
+    .el-table {
+      // 隐藏不重要的列
+      .el-table__header-wrapper .el-table__header .has-gutter tr th:nth-child(3),
+      .el-table__header-wrapper .el-table__header .has-gutter tr th:nth-child(4),
+      .el-table__header-wrapper .el-table__header .has-gutter tr th:nth-child(5),
+      .el-table__body-wrapper .el-table__body tbody tr td:nth-child(3),
+      .el-table__body-wrapper .el-table__body tbody tr td:nth-child(4),
+      .el-table__body-wrapper .el-table__body tbody tr td:nth-child(5) {
+        display: none !important;
+      }
+
+      .el-table__header th {
+        padding: 4px 1px !important;
+        font-size: 10px !important;
+      }
+
+      .el-table__body td {
+        padding: 4px 1px !important;
+        font-size: 10px !important;
+      }
+
+      .el-tag {
+        font-size: 9px !important;
+        padding: 1px 3px !important;
+      }
+    }
+
+    #pagination.el-pagination {
+      .el-pager {
+        li {
+          min-width: 24px !important;
+          height: 24px !important;
+          line-height: 24px !important;
+          font-size: 11px !important;
+          margin: 0 1px !important;
+        }
+      }
+
+      /deep/ .btn-prev, /deep/ .btn-next {
+        min-width: 24px !important;
+        height: 24px !important;
+        line-height: 24px !important;
+        font-size: 11px !important;
+      }
+    }
+  }
   
   #pagination.el-pagination /deep/ .btn-prev {
   	  	border: none;

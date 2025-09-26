@@ -716,19 +716,22 @@ export default {
 				opacity: 0.8;
 			}
 
-	// 移动端H5适配
+	// 移动端H5适配 - 优化版
 	@media (max-width: 768px) {
 		.body-containers {
-			padding: 94px 0 0 !important;
+			padding: 104px 0 0 !important;
+			min-height: calc(100vh - 104px) !important;
 		}
 
 		.top-container {
 			height: 50px !important;
-			padding: 0 10px !important;
+			padding: 0 4vw !important;
+			box-shadow: 0px 2px 8px 0px rgba(0,0,0,0.2) !important;
 		}
 
 		.logo-section {
 			height: 50px !important;
+			flex: 1 !important;
 		}
 
 		.logo-image {
@@ -739,89 +742,181 @@ export default {
 		.logo-text {
 			font-size: 14px !important;
 			padding: 0 0 0 6px !important;
+			font-weight: 600 !important;
 		}
 
 		.user-section {
 			height: 50px !important;
+			gap: 4px;
 		}
 
 		.user-avatar {
 			width: 28px !important;
 			height: 28px !important;
-			margin: 0 6px !important;
+			margin: 0 4px !important;
 		}
 
 		.username-text {
 			font-size: 12px !important;
-			max-width: 60px !important;
+			max-width: 50px !important;
+			font-weight: 500;
 		}
 
 		.personal-center-link {
 			font-size: 10px !important;
+			margin: 0 0 0 4px !important;
 		}
 
 		.login-btn, .logout-btn {
 			font-size: 12px !important;
-			height: 28px !important;
-			padding: 0 6px !important;
+			height: 32px !important;
+			padding: 0 8px !important;
+			min-width: 44px !important;
 		}
 
 		.menu-preview {
 			top: 50px !important;
-			padding: 0 5px !important;
+			padding: 0 2vw !important;
+			box-shadow: 0px 2px 4px 0px rgba(0,0,0,0.1) !important;
 
 			.el-menu-horizontal-demo {
-				height: 44px !important;
-				padding: 4px 0 !important;
+				height: 54px !important;
+				padding: 5px 0 !important;
 			}
 		}
 
 		.menu-icon {
-			font-size: 10px !important;
-			width: 10px !important;
-			height: 44px !important;
-			line-height: 44px !important;
-			margin: 0 2px 0 0 !important;
+			font-size: 12px !important;
+			width: 12px !important;
+			height: 54px !important;
+			line-height: 54px !important;
+			margin: 0 3px 0 0 !important;
 		}
 
 		.menu-text {
-			font-size: 11px !important;
-			height: 44px !important;
-			line-height: 44px !important;
+			font-size: 12px !important;
+			height: 54px !important;
+			line-height: 54px !important;
 		}
 
 		.menu-preview .el-menu-horizontal-demo .el-menu-item.item {
-			padding: 0 4px !important;
+			padding: 0 6px !important;
 			font-size: 12px !important;
-			height: 44px !important;
-			min-width: 60px;
+			height: 54px !important;
+			min-width: 70px !important;
+			border-radius: 4px !important;
+			margin: 0 1px !important;
 		}
 
 		.menu-preview .el-menu-horizontal-demo .el-menu-item.user {
-			padding: 0 4px !important;
+			padding: 0 6px !important;
 			font-size: 12px !important;
-			height: 44px !important;
+			height: 54px !important;
+			min-width: 70px !important;
 
 			.menu-icon, .menu-text {
-				font-size: 11px !important;
-				height: 44px !important;
-				line-height: 44px !important;
+				font-size: 12px !important;
+				height: 54px !important;
+				line-height: 54px !important;
+			}
+		}
+
+		// 内容区域适配
+		#scrollView {
+			padding: 10px 2vw !important;
+			min-height: calc(100vh - 154px) !important;
+		}
+
+		// 底部区域适配
+		.bottom-preview {
+			margin-top: 40px !important;
+
+			> div {
+				min-height: 80px !important;
+				padding: 15px !important;
+				font-size: 12px !important;
+				line-height: 1.6 !important;
 			}
 		}
 	}
 
 	@media (max-width: 480px) {
+		.body-containers {
+			padding: 98px 0 0 !important;
+		}
+
+		.top-container {
+			padding: 0 3vw !important;
+		}
+
 		.logo-text {
-			display: none;
+			display: none !important;
+		}
+
+		.username-text {
+			max-width: 40px !important;
+		}
+
+		.personal-center-link {
+			font-size: 10px !important;
+			margin: 0 0 0 4px !important;
+		}
+
+		.menu-preview {
+			padding: 0 1vw !important;
+
+			.el-menu-horizontal-demo {
+				justify-content: flex-start !important;
+				overflow-x: auto !important;
+				scrollbar-width: none !important;
+				-ms-overflow-style: none !important;
+
+				&::-webkit-scrollbar {
+					display: none !important;
+				}
+			}
 		}
 
 		.menu-preview .el-menu-horizontal-demo .el-menu-item.item {
-			padding: 0 3px !important;
-			min-width: 50px;
+			padding: 0 4px !important;
+			min-width: 60px !important;
+			font-size: 11px !important;
+			flex-shrink: 0 !important;
 		}
 
 		.menu-text {
 			font-size: 10px !important;
 		}
+
+		.menu-icon {
+			font-size: 10px !important;
+			width: 10px !important;
+			margin: 0 2px 0 0 !important;
+		}
+
+		#scrollView {
+			padding: 8px 3vw !important;
+		}
 	}
+
+	// 超小屏适配
+	@media (max-width: 360px) {
+		.top-container {
+			padding: 0 2vw !important;
+		}
+
+		.user-section {
+			.login-btn, .logout-btn {
+				font-size: 11px !important;
+				padding: 0 6px !important;
+				min-width: 40px !important;
+			}
+		}
+
+		.menu-preview .el-menu-horizontal-demo .el-menu-item.item {
+			padding: 0 3px !important;
+			min-width: 50px !important;
+		}
+	}
+
 </style>
