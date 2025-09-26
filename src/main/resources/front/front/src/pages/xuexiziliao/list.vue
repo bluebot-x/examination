@@ -8,13 +8,15 @@
 		
 
 	
-    <el-form :inline="true" :model="formSearch" class="list-form-pv" :style='{"padding":"10px","boxShadow":"0 4px 10px rgba(0,0,0,.3)","margin":"10px auto","alignItems":"center","borderRadius":"30px","flexWrap":"wrap","background":"#fff","display":"flex","width":"83%","height":"auto"}'>
-      <el-form-item :style='{"border":"1px solid #000","margin":"0","flex":"1","borderWidth":"0 1px 0 0"}'>
+    <el-form :inline="false" :model="formSearch" class="list-form-pv" :style='{"padding":"20px","boxShadow":"0 4px 10px rgba(0,0,0,.3)","margin":"10px auto","borderRadius":"30px","background":"#fff","width":"83%","height":"auto"}'>
+      <el-form-item :style='{"margin":"0 0 15px 0","width":"100%"}'>
 	    <div class="lable" v-if="false" :style='{"width":"auto","padding":"0 10px","lineHeight":"42px","display":"inline-block"}'>资料名称：</div>
-        <el-input v-model="formSearch.ziliaomingcheng" placeholder="资料名称" @keydown.enter.native="getList(1, curFenlei)" clearable></el-input>
+        <el-input v-model="formSearch.ziliaomingcheng" placeholder="资料名称" @keydown.enter.native="getList(1, curFenlei)" clearable :style='{"width":"100%"}'></el-input>
       </el-form-item>
-	  <el-button v-if=" true " :style='{"cursor":"pointer","border":"0","padding":"0px 15px","margin":"0 10px 0 0","outline":"none","color":"#fff","borderRadius":"430px","background":"#FE6917","width":"100px","fontSize":"14px","lineHeight":"42px","height":"42px"}' type="primary" @click="getList(1, curFenlei)"><i v-if="true" :style='{"color":"#fff","margin":"0 10px 0 0","fontSize":"14px"}' class="el-icon-search"></i>查询</el-button>
-	  <el-button v-if="btnAuth('xuexiziliao','新增')" :style='{"cursor":"pointer","border":"0","padding":"0px 15px","margin":"0 10px 0 0","outline":"none","color":"#fff","borderRadius":"30px","background":"#3554A4","width":"100px","fontSize":"14px","lineHeight":"42px","height":"42px"}' type="primary" @click="add('/index/xuexiziliaoAdd')"><i v-if="true" :style='{"color":"#fff","margin":"0 10px 0 0","fontSize":"14px"}' class="el-icon-circle-plus-outline"></i>添加</el-button>
+      <el-form-item :style='{"margin":"0","width":"100%","textAlign":"center"}'>
+        <el-button v-if=" true " :style='{"cursor":"pointer","border":"0","padding":"0px 20px","margin":"0 10px 0 0","outline":"none","color":"#fff","borderRadius":"30px","background":"#FE6917","fontSize":"14px","lineHeight":"42px","height":"42px"}' type="primary" @click="getList(1, curFenlei)"><i v-if="true" :style='{"color":"#fff","margin":"0 8px 0 0","fontSize":"14px"}' class="el-icon-search"></i>查询</el-button>
+        <el-button v-if="btnAuth('xuexiziliao','新增')" :style='{"cursor":"pointer","border":"0","padding":"0px 20px","margin":"0","outline":"none","color":"#fff","borderRadius":"30px","background":"#3554A4","fontSize":"14px","lineHeight":"42px","height":"42px"}' type="primary" @click="add('/index/xuexiziliaoAdd')"><i v-if="true" :style='{"color":"#fff","margin":"0 8px 0 0","fontSize":"14px"}' class="el-icon-circle-plus-outline"></i>添加</el-button>
+      </el-form-item>
     </el-form>
 	<div class="select2" :style='{"width":"83%","padding":"20px","boxShadow":"0 4px 10px rgba(0,0,0,.3)","margin":"10px auto","background":"#fff","height":"auto"}'>
 	  <div :style='{"width":"100%","padding":"0 0 0 20px","margin":"0 0 10px","position":"relative","background":"none","height":"auto"}' class="list" v-for="(item,index) in selectOptionsList" :key="index">
@@ -73,7 +75,7 @@
 	  background
 	  id="pagination"
 	  class="pagination"
-	  :pager-count="7"
+	  :pager-count="5"
 	  :page-size="pageSize"
 	  :page-sizes="pageSizes"
 	  prev-text="<"
@@ -81,7 +83,7 @@
 	  :hide-on-single-page="false"
 	  :layout='["prev","pager","next"].join()'
 	  :total="total"
-	  :style='{"padding":"0","margin":"10px auto","whiteSpace":"nowrap","color":"#333","textAlign":"center","width":"1200px","fontWeight":"500"}'
+	  :style='{"padding":"0","margin":"10px auto","whiteSpace":"nowrap","color":"#333","textAlign":"center","width":"100%","maxWidth":"100vw","fontWeight":"500"}'
 	  @current-change="curChange"
       @size-change="sizeChange"
 	  @prev-click="prevClick"
@@ -647,12 +649,36 @@
 			width: 95% !important;
 			padding: 15px !important;
 			flex-direction: column;
+			border-radius: 15px !important;
 		}
 
 		.list-preview .list-form-pv .el-form-item {
 			margin: 10px 0 !important;
 			width: 100% !important;
 			border: none !important;
+
+			.el-input {
+				width: 100% !important;
+
+				.el-input__inner {
+					height: 40px !important;
+					font-size: 14px !important;
+					border-radius: 20px !important;
+				}
+			}
+
+			.el-button {
+				padding: 0px 16px !important;
+				font-size: 13px !important;
+				height: 38px !important;
+				line-height: 38px !important;
+				border-radius: 19px !important;
+
+				i {
+					font-size: 13px !important;
+					margin-right: 6px !important;
+				}
+			}
 		}
 
 		.select2 {
@@ -704,6 +730,31 @@
 			width: 100% !important;
 			padding: 10px !important;
 			border-radius: 15px !important;
+		}
+
+		.list-preview .list-form-pv .el-form-item {
+			margin: 8px 0 !important;
+
+			.el-input {
+				.el-input__inner {
+					height: 38px !important;
+					font-size: 13px !important;
+				}
+			}
+
+			.el-button {
+				width: 90px !important;
+				padding: 0px 12px !important;
+				font-size: 12px !important;
+				height: 36px !important;
+				line-height: 36px !important;
+				margin: 0 5px !important;
+
+				i {
+					font-size: 12px !important;
+					margin-right: 4px !important;
+				}
+			}
 		}
 
 		.select2 {

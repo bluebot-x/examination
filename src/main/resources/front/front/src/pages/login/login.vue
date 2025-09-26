@@ -208,7 +208,7 @@ export default {
 			justify-content: center;
 			border-radius: 10px;
 			background: url('http://codegen.caihongy.cn/20240119/df513d605d3540b9a5097d15fe61b7f0.png');
-			background-size: cover;
+			background-size: 280% 100%;
 			background-repeat: no-repeat;
 			max-width: 400px;
 			width: 100%;
