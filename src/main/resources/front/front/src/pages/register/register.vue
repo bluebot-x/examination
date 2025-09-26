@@ -339,7 +339,7 @@ export default {
 				width: 100%;
 
 				.el-input__inner {
-					border: 2px solid #FE6917;
+					// border: 2px solid #FE6917;
 					border-radius: 8px;
 					padding: 15px;
 					box-shadow: none;
@@ -357,7 +357,7 @@ export default {
 					width: 100%;
 
 					.el-input__inner {
-						border: 2px solid #FE6917;
+						// border: 2px solid #FE6917;
 						border-radius: 8px;
 						padding: 15px;
 						box-shadow: none;
@@ -403,7 +403,7 @@ export default {
 					}
 
 					.el-icon-plus {
-						border: 2px solid #FE6917;
+						// border: 2px solid #FE6917;
 						cursor: pointer;
 						border-radius: 8px;
 						color: #FE6917;
@@ -414,7 +414,7 @@ export default {
 						line-height: 45px;
 						text-align: center;
 						height: 45px;
-						min-height: 44px;
+						// min-height: 44px;
 					}
 				}
 

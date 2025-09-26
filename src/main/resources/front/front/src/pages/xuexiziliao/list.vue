@@ -8,12 +8,12 @@
 		
 
 	
-    <el-form :inline="false" :model="formSearch" class="list-form-pv" :style='{"padding":"20px","boxShadow":"0 4px 10px rgba(0,0,0,.3)","margin":"10px auto","borderRadius":"30px","background":"#fff","width":"83%","height":"auto"}'>
-      <el-form-item :style='{"margin":"0 0 15px 0","width":"100%"}'>
+    <el-form :inline="true" :model="formSearch" class="list-form-pv" :style='{"padding":"20px","boxShadow":"0 4px 10px rgba(0,0,0,.3)","margin":"10px auto","borderRadius":"30px","background":"#fff","width":"83%","height":"auto"}'>
+      <el-form-item>
 	    <div class="lable" v-if="false" :style='{"width":"auto","padding":"0 10px","lineHeight":"42px","display":"inline-block"}'>资料名称：</div>
-        <el-input v-model="formSearch.ziliaomingcheng" placeholder="资料名称" @keydown.enter.native="getList(1, curFenlei)" clearable :style='{"width":"100%"}'></el-input>
+        <el-input v-model="formSearch.ziliaomingcheng" placeholder="资料名称" @keydown.enter.native="getList(1, curFenlei)" clearable></el-input>
       </el-form-item>
-      <el-form-item :style='{"margin":"0","width":"100%","textAlign":"center"}'>
+      <el-form-item>
         <el-button v-if=" true " :style='{"cursor":"pointer","border":"0","padding":"0px 20px","margin":"0 10px 0 0","outline":"none","color":"#fff","borderRadius":"30px","background":"#FE6917","fontSize":"14px","lineHeight":"42px","height":"42px"}' type="primary" @click="getList(1, curFenlei)"><i v-if="true" :style='{"color":"#fff","margin":"0 8px 0 0","fontSize":"14px"}' class="el-icon-search"></i>查询</el-button>
         <el-button v-if="btnAuth('xuexiziliao','新增')" :style='{"cursor":"pointer","border":"0","padding":"0px 20px","margin":"0","outline":"none","color":"#fff","borderRadius":"30px","background":"#3554A4","fontSize":"14px","lineHeight":"42px","height":"42px"}' type="primary" @click="add('/index/xuexiziliaoAdd')"><i v-if="true" :style='{"color":"#fff","margin":"0 8px 0 0","fontSize":"14px"}' class="el-icon-circle-plus-outline"></i>添加</el-button>
       </el-form-item>
@@ -241,9 +241,6 @@
 </script>
 
 <style rel="stylesheet/scss" lang="scss" scoped>
-	.list-preview .list-form-pv .el-input {
-		width: auto;
-	}
 
 	.breadcrumb-preview .el-breadcrumb ::v-deep .el-breadcrumb__separator {
 		margin: 0 9px;
@@ -357,17 +354,55 @@
 		width: auto;
 	}
 	
+	.list-form-pv {
+		// Element UI inline form 自适应布局
+		display: flex !important;
+		align-items: center !important;
+		gap: 15px !important;
+
+		.el-form-item {
+			margin: 0 !important;
+
+			&:first-child {
+				flex: 1 !important; // 输入框容器占据剩余空间
+				min-width: 0 !important; // 允许缩小
+
+				::v-deep .el-form-item__content {
+					width: 100% !important; // 让content占满form-item
+				}
+
+				.el-input {
+					width: 100% !important; // 让input占满content
+
+					.el-input__inner {
+						width: 100% !important; // 让内部输入框占满input
+					}
+				}
+			}
+
+			&:last-child {
+				flex-shrink: 0 !important; // 按钮容器不缩小
+			}
+		}
+	}
+
 	.list-form-pv .el-input ::v-deep .el-input__inner {
-		border: 0;
+		border: 2px solid #e0e0e0;
 		border-radius: 8px;
 		padding: 0 10px;
 		margin: 0;
 		outline: none;
 		color: #000;
-		width: 200px;
+		width: 100%; // 填满容器宽度
+		min-width: 200px; // 设置最小宽度避免过小
 		font-size: 14px;
 		line-height: 42px;
 		height: 42px;
+
+		&:focus {
+			border-color: #FE6917;
+			box-shadow: 0 0 0 2px rgba(254, 105, 23, 0.2);
+		}
 	}
 	
 	.list-form-pv .el-select ::v-deep .el-input__inner {
@@ -643,51 +678,69 @@
 				background: #FE6917;
 			}
 
-	// 移动端适配
+	// 移动端适配 - 搜索框一行显示
 	@media (max-width: 768px) {
 		.list-preview .list-form-pv {
-			width: 95% !important;
+			width: 100% !important;
 			padding: 15px !important;
-			flex-direction: column;
 			border-radius: 15px !important;
+			display: flex !important;
+			align-items: center !important;
+			gap: 10px !important;
 		}
 
 		.list-preview .list-form-pv .el-form-item {
-			margin: 10px 0 !important;
-			width: 100% !important;
-			border: none !important;
+			margin: 0 !important;
+
+			&:first-child {
+				flex: 1 !important;
+				min-width: 0 !important;
+			}
+
+			&:last-child {
+				flex-shrink: 0 !important;
+				width: auto !important;
+			}
 
 			.el-input {
 				width: 100% !important;
 
 				.el-input__inner {
-					height: 40px !important;
-					font-size: 14px !important;
-					border-radius: 20px !important;
+					height: 44px !important;
+					font-size: 16px !important;
+					border-radius: 22px !important;
+					border: 2px solid #e0e0e0 !important;
+					padding: 0 16px !important;
+
+					&:focus {
+						border-color: #FE6917 !important;
+						box-shadow: 0 0 0 2px rgba(254, 105, 23, 0.2) !important;
+					}
 				}
 			}
 
 			.el-button {
 				padding: 0px 16px !important;
 				font-size: 13px !important;
-				height: 38px !important;
-				line-height: 38px !important;
-				border-radius: 19px !important;
+				height: 44px !important;
+				line-height: 44px !important;
+				border-radius: 22px !important;
+				margin: 0 3px !important;
+				min-width: 80px !important;
 
 				i {
-					font-size: 13px !important;
-					margin-right: 6px !important;
+					font-size: 12px !important;
 				}
 			}
 		}
 
 		.select2 {
-			width: 95% !important;
+			width: 100% !important;
 			padding: 15px !important;
 		}
 
 		.sort_view {
-			width: 95% !important;
+			width: 100% !important;
 		}
 
 		.list {

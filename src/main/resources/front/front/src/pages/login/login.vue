@@ -246,7 +246,7 @@ export default {
 			}
 
 			.mobile-input {
-				border: 2px solid #FE6917;
+				border: 1px solid #999;
 				padding: 0 15px;
 				box-shadow: none;
 				outline: 0;
@@ -321,7 +321,7 @@ export default {
 					border-radius: 6px;
 					text-align: center;
 					background: rgba(255,255,255,0.1);
-					display: inline-block;
+					// display: inline-block;
 					padding: 8px 15px;
 					font-size: 12px;
 					text-decoration: none;

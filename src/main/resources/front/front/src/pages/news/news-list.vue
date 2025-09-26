@@ -7,10 +7,12 @@
 			<el-form-item class="search-input" :style='{"margin":"0 10px","flex":"1"}'>
 				<el-input v-model="title" placeholder="标题"></el-input>
 			</el-form-item>
-			<el-button type="primary" @click="getNewsList(1)" class="search-btn" :style='{"cursor":"pointer","border":"0","padding":"0px 15px","margin":"0","outline":"none","color":"#fff","borderRadius":"30px","background":"#FE6917","width":"auto","fontSize":"14px","lineHeight":"52px","height":"52px"}'>
-				<span class="icon iconfont icon-chakan14" :style='{"color":"#fff","margin":"0 10px 0 0","fontSize":"14px"}'></span>
-				搜索
-			</el-button>
+			<el-form-item class="search-btn">
+				<el-button type="primary" @click="getNewsList(1)" :style='{"cursor":"pointer","border":"0","padding":"0px 15px","margin":"0","outline":"none","color":"#fff","borderRadius":"30px","background":"#FE6917","width":"auto","fontSize":"14px","lineHeight":"52px","height":"52px"}'>
+					<span class="icon iconfont icon-chakan14" :style='{"color":"#fff","margin":"0 10px 0 0","fontSize":"14px"}'></span>
+					搜索
+				</el-button>
+			</el-form-item>
 		</el-form>
 		
 		<!-- category -->
@@ -663,6 +665,59 @@
 		border-radius: 12px;
 	}
 
+	// 桌面端搜索表单 - 圆角卡片包裹样式
+	.search-form {
+		display: flex !important;
+		align-items: center !important;
+		gap: 12px !important;
+		background: #fff !important;
+		border: 2px solid #FE6917 !important;
+		border-radius: 16px !important;
+		padding: 8px 16px !important;
+		box-shadow: 0 2px 8px rgba(0,0,0,0.1) !important;
+		margin: 16px auto !important;
+		max-width: 600px !important;
+
+		.search-input {
+			flex: 1 !important;
+			min-width: 0 !important;
+			margin: 0 !important;
+
+			::v-deep .el-form-item__content {
+				width: 100% !important;
+			}
+
+			.el-input {
+				width: 100% !important;
+
+				.el-input__inner {
+					width: 100% !important;
+					border: none !important;
+					background: transparent !important;
+					padding: 8px 12px !important;
+					font-size: 14px !important;
+
+					&:focus {
+						border: none !important;
+						box-shadow: none !important;
+					}
+				}
+			}
+		}
+
+		.search-btn {
+			flex-shrink: 0 !important;
+			margin: 0 !important;
+
+			::v-deep .el-button {
+				border-radius: 10px !important;
+				padding: 8px 16px !important;
+				height: auto !important;
+				line-height: 1.4 !important;
+			}
+		}
+	}
+
 	/* PC端布局 - 为热门信息预留空间 */
 	@media (min-width: 769px) {
 		.news-container {
@@ -693,55 +748,62 @@
 		}
 
 		.search-form {
+			display: flex !important;
+			align-items: center !important;
+			justify-content: center !important;
+			gap: 8px !important;
 			width: 100% !important;
 			max-width: none !important;
 			margin: 10px 0 !important;
-			flex-direction: row !important;
-			padding: 6px !important;
-			border-radius: 20px !important;
+			padding: 6px 12px !important;
+			background: #fff !important;
+			border: 2px solid #FE6917 !important;
+			border-radius: 12px !important;
+			box-shadow: 0 2px 6px rgba(0,0,0,0.1) !important;
 			box-sizing: border-box !important;
-			border-width: 2px !important;
-			align-items: center !important;
-			gap: 8px !important;
-			box-shadow: 0 2px 12px rgba(254, 105, 23, 0.15) !important;
 		}
 
 		.search-input {
 			flex: 1 !important;
 			margin: 0 !important;
-		}
+			min-width: 0 !important;
+			max-width: 250px !important;
 
-		.search-input .el-input {
-			width: 100% !important;
-		}
+			::v-deep .el-form-item__content {
+				width: 100% !important;
+			}
 
-		.search-input .el-input .el-input__inner {
-			border: 0 !important;
-			border-radius: 8px !important;
-			padding: 0 15px !important;
-			height: 36px !important;
-			line-height: 36px !important;
-			font-size: 16px !important;
-			background: #f8f8f8 !important;
-			color: #333 !important;
-			box-sizing: border-box !important;
-		}
+			.el-input {
+				width: 100% !important;
 
-		.search-input .el-input .el-input__inner:focus {
-			background: #fff !important;
-			border: 1px solid #FE6917 !important;
+				.el-input__inner {
+					width: 100% !important;
+					border: none !important;
+					background: transparent !important;
+					padding: 6px 10px !important;
+					height: 32px !important;
+					line-height: 32px !important;
+					font-size: 14px !important;
+
+					&:focus {
+						border: none !important;
+						box-shadow: none !important;
+					}
+				}
+			}
 		}
 
 		.search-btn {
-			width: auto !important;
-			min-width: 80px !important;
-			height: 36px !important;
-			font-size: 14px !important;
-			border-radius: 8px !important;
-			margin: 0 !important;
-			padding: 0 16px !important;
 			flex-shrink: 0 !important;
-			line-height: 1 !important;
+			margin: 0 !important;
+
+			::v-deep .el-button {
+				border-radius: 8px !important;
+				padding: 6px 12px !important;
+				height: 32px !important;
+				line-height: 1.4 !important;
+				font-size: 12px !important;
+			}
 		}
 
 		.category-mobile {
