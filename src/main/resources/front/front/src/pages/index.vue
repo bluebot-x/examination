@@ -254,7 +254,7 @@ export default {
 		left: 0;
 		background: #ffffff;
 		width: 100%;
-		position: absolute;
+		position: fixed;
 		height: 60px;
 		z-index: 1002;
 	}
@@ -334,7 +334,7 @@ export default {
 		background: #ffffff;
 		border-width: 0;
 		width: 100%;
-		position: absolute;
+		position: fixed;
 		border-style: solid;
 		height: auto;
 		z-index: 1004;
@@ -719,8 +719,8 @@ export default {
 	// 移动端H5适配 - 优化版
 	@media (max-width: 768px) {
 		.body-containers {
-			padding: 104px 0 0 !important;
-			min-height: calc(100vh - 104px) !important;
+			padding: 110px 0 0 !important;
+			min-height: calc(100vh - 110px) !important;
 		}
 
 		.top-container {
@@ -778,46 +778,102 @@ export default {
 			top: 50px !important;
 			padding: 0 2vw !important;
 			box-shadow: 0px 2px 4px 0px rgba(0,0,0,0.1) !important;
+			height: 60px !important;
 
 			.el-menu-horizontal-demo {
-				height: 54px !important;
-				padding: 5px 0 !important;
+				height: 60px !important;
+				padding: 8px 0 !important;
+			}
+
+			// 添加滚动指示器
+			&::after {
+				content: '';
+				position: absolute;
+				right: 0;
+				top: 50%;
+				transform: translateY(-50%);
+				width: 20px;
+				height: 30px;
+				background: linear-gradient(to right, transparent, rgba(255,255,255,0.8));
+				pointer-events: none;
+				z-index: 1;
 			}
 		}
 
 		.menu-icon {
-			font-size: 12px !important;
-			width: 12px !important;
-			height: 54px !important;
-			line-height: 54px !important;
-			margin: 0 3px 0 0 !important;
+			font-size: 14px !important;
+			width: 14px !important;
+			height: 60px !important;
+			line-height: 60px !important;
+			margin: 0 4px 0 0 !important;
 		}
 
 		.menu-text {
-			font-size: 12px !important;
-			height: 54px !important;
-			line-height: 54px !important;
+			font-size: 13px !important;
+			height: 60px !important;
+			line-height: 60px !important;
+			font-weight: 500 !important;
 		}
 
 		.menu-preview .el-menu-horizontal-demo .el-menu-item.item {
-			padding: 0 6px !important;
-			font-size: 12px !important;
-			height: 54px !important;
-			min-width: 70px !important;
-			border-radius: 4px !important;
-			margin: 0 1px !important;
+			padding: 0 12px !important;
+			font-size: 13px !important;
+			height: 44px !important;
+			min-width: 80px !important;
+			border-radius: 6px !important;
+			margin: 8px 4px !important;
+			transition: all 0.2s ease !important;
+			background: rgba(255,255,255,0.9) !important;
+			border: 1px solid #e0e0e0 !important;
+
+			&:hover, &:active {
+				background: #f0f7ff !important;
+				border-color: #409eff !important;
+				transform: scale(1.02) !important;
+			}
+
+			&.is-active {
+				background: #409eff !important;
+				color: white !important;
+				border-color: #409eff !important;
+
+				.menu-icon, .menu-text {
+					color: white !important;
+				}
+			}
 		}
 
 		.menu-preview .el-menu-horizontal-demo .el-menu-item.user {
-			padding: 0 6px !important;
-			font-size: 12px !important;
-			height: 54px !important;
-			min-width: 70px !important;
+			padding: 0 12px !important;
+			font-size: 13px !important;
+			height: 44px !important;
+			min-width: 80px !important;
+			margin: 8px 4px !important;
+			border-radius: 6px !important;
+			background: rgba(255,255,255,0.9) !important;
+			border: 1px solid #e0e0e0 !important;
 
 			.menu-icon, .menu-text {
-				font-size: 12px !important;
-				height: 54px !important;
-				line-height: 54px !important;
+				font-size: 13px !important;
+				height: 44px !important;
+				line-height: 44px !important;
+				font-weight: 500 !important;
+			}
+
+			&:hover, &:active {
+				background: #f0f7ff !important;
+				border-color: #409eff !important;
+				transform: scale(1.02) !important;
+			}
+
+			&.is-active {
+				background: #409eff !important;
+				color: white !important;
+				border-color: #409eff !important;
+
+				.menu-icon, .menu-text {
+					color: white !important;
+				}
 			}
 		}
 
@@ -864,8 +920,11 @@ export default {
 
 		.menu-preview {
 			padding: 0 1vw !important;
+			height: 54px !important;
 
 			.el-menu-horizontal-demo {
+				height: 54px !important;
+				padding: 5px 0 !important;
 				justify-content: flex-start !important;
 				overflow-x: auto !important;
 				scrollbar-width: none !important;
@@ -875,22 +934,44 @@ export default {
 					display: none !important;
 				}
 			}
+
+			// 强化滚动指示器
+			&::after {
+				width: 25px !important;
+				height: 35px !important;
+				background: linear-gradient(to right, transparent, rgba(255,255,255,0.9)) !important;
+			}
 		}
 
 		.menu-preview .el-menu-horizontal-demo .el-menu-item.item {
-			padding: 0 4px !important;
-			min-width: 60px !important;
+			padding: 0 8px !important;
+			min-width: 70px !important;
+			max-width: 85px !important;
 			font-size: 11px !important;
 			flex-shrink: 0 !important;
+			height: 40px !important;
+			margin: 2px 2px !important;
+			border-radius: 20px !important;
+
+			&:hover, &:active {
+				transform: scale(1.05) !important;
+			}
 		}
 
 		.menu-text {
 			font-size: 10px !important;
+			height: 40px !important;
+			line-height: 40px !important;
+			white-space: nowrap !important;
+			overflow: hidden !important;
+			text-overflow: ellipsis !important;
 		}
 
 		.menu-icon {
 			font-size: 10px !important;
 			width: 10px !important;
+			height: 40px !important;
+			line-height: 40px !important;
 			margin: 0 2px 0 0 !important;
 		}
 

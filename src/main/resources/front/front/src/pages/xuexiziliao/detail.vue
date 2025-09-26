@@ -1,9 +1,28 @@
 ﻿<template>
 <div>
-
-	<div :style='{"padding":"20px 20px 20px 15%","margin":"10px auto 0","borderRadius":"27px","background":"url(http://codegen.caihongy.cn/20240120/d40775f482fb4eaa8a715212bf1ab10f.png)","width":"80%","backgroundSize":"100% 100%","backgroundRepeat":"no-repeat"}'>
-		<el-button size="mini" @click="backClick">返回</el-button>
+	<!-- 返回按钮保留背景容器 -->
+	<div :style='{"padding":"20px 20px 20px 15%","margin":"10px auto 0","borderRadius":"27px","background":"url(http://codegen.caihongy.cn/20240120/d40775f482fb4eaa8a715212bf1ab10f.png)","width":"100%","backgroundSize":"cover","backgroundPosition":"center","backgroundRepeat":"no-repeat"}'>
+		<el-button
+			:style='{
+				"border":"0",
+				"cursor":"pointer",
+				"padding":"0 10px",
+				"margin":"0 auto 10px",
+				"outline":"none",
+				"color":"#fff",
+				"borderRadius":"10px",
+				"background":"#FE6917",
+				"width":"100px",
+				"lineHeight":"40px",
+				"fontSize":"14px",
+				"height":"40px"
+			}'
+			type="warning"
+			size="mini"
+			@click="backClick"
+			class="el-icon-back">返回</el-button>
 	</div>
+
 	<div class="detail-preview" :style='{"padding":"30px 22px","margin":"10px auto","flexWrap":"wrap","background":"#fff","display":"flex","width":"60%","position":"relative"}'>
 		<div class="attr" :style='{"minHeight":"75px","padding":"0","background":"none","display":"flex","width":"55%","position":"relative","order":"2"}'>
 
@@ -51,10 +70,10 @@
 			</div>
 		</div>
 		
-			<el-carousel v-if="detailBanner.length" :style='{"width":"45%","padding":"0 0 55px","margin":"0","height":"755px","order":"1"}' trigger="click" indicator-position="inside" arrow="always" type="default" direction="horizontal" height="700px" :autoplay="false" :interval="3000" :loop="true">
+			<el-carousel v-if="detailBanner.length" :style='{"width":"45%","padding":"0","margin":"0","height":"400px","order":"1","position":"relative"}' trigger="click" indicator-position="inside" arrow="always" type="default" direction="horizontal" height="400px" :autoplay="false" :interval="3000" :loop="true">
 				<el-carousel-item :style='{"borderRadius":"10px","width":"100%","height":"100%"}' v-for="item in detailBanner" :key="item.id">
-					<img :style='{"objectFit":"cover","width":"100%","height":"100%"}' :preview-src-list="[item]" v-if="item.substr(0,4)=='http'" :src="item" class="image">
-					<img :style='{"objectFit":"cover","width":"100%","height":"100%"}' :preview-src-list="[baseUrl + item]" v-else :src="baseUrl + item" class="image">
+					<img :style='{"objectFit":"contain","width":"100%","height":"100%","background":"#f5f5f5"}' :preview-src-list="[item]" v-if="item.substr(0,4)=='http'" :src="item" class="image">
+					<img :style='{"objectFit":"contain","width":"100%","height":"100%","background":"#f5f5f5"}' :preview-src-list="[baseUrl + item]" v-else :src="baseUrl + item" class="image">
 				</el-carousel-item>
 			</el-carousel>
 
@@ -495,23 +514,80 @@
 	}
 	
 	.attr .el-carousel ::v-deep .el-carousel__container .el-carousel__arrow--left {
-		width: 36px;
-		font-size: 12px;
-		height: 36px;
+		width: 36px !important;
+		font-size: 12px !important;
+		height: 36px !important;
+		position: absolute !important;
+		top: 50% !important;
+		left: 15px !important;
+		transform: translateY(-50%) !important;
+		background: rgba(0,0,0,0.5) !important;
+		border-radius: 50% !important;
+		color: white !important;
+		z-index: 999 !important;
+		display: flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+		border: none !important;
+		outline: none !important;
+		box-shadow: none !important;
+		cursor: pointer !important;
 	}
-	
+
 	.attr .el-carousel ::v-deep .el-carousel__container .el-carousel__arrow--left:hover {
-		background: #FE6917;
+		background: #FE6917 !important;
+		transform: translateY(-50%) !important;
+		outline: none !important;
+		box-shadow: none !important;
 	}
-	
+
 	.attr .el-carousel ::v-deep .el-carousel__container .el-carousel__arrow--right {
-		width: 36px;
-		font-size: 12px;
-		height: 36px;
+		width: 36px !important;
+		font-size: 12px !important;
+		height: 36px !important;
+		position: absolute !important;
+		top: 50% !important;
+		right: 15px !important;
+		transform: translateY(-50%) !important;
+		background: rgba(0,0,0,0.5) !important;
+		border-radius: 50% !important;
+		color: white !important;
+		z-index: 999 !important;
+		display: flex !important;
+		align-items: center !important;
+		justify-content: center !important;
+		border: none !important;
+		outline: none !important;
+		box-shadow: none !important;
+		cursor: pointer !important;
 	}
-	
+
 	.attr .el-carousel ::v-deep .el-carousel__container .el-carousel__arrow--right:hover {
-		background: #FE6917;
+		background: #FE6917 !important;
+		transform: translateY(-50%) !important;
+		outline: none !important;
+		box-shadow: none !important;
+	}
+
+	// 确保轮播图容器定位正确
+	.attr .el-carousel ::v-deep .el-carousel__container {
+		position: relative !important;
+		height: 100% !important;
+	}
+
+	// 强制箭头显示和定位
+	.attr .el-carousel ::v-deep .el-carousel__arrow {
+		position: absolute !important;
+		display: flex !important;
+		visibility: visible !important;
+		opacity: 1 !important;
+		-webkit-tap-highlight-color: transparent !important;
+		-webkit-touch-callout: none !important;
+		-webkit-user-select: none !important;
+		-khtml-user-select: none !important;
+		-moz-user-select: none !important;
+		-ms-user-select: none !important;
+		user-select: none !important;
 	}
 
 	.attr .el-carousel ::v-deep .el-carousel__indicators {
@@ -950,12 +1026,24 @@
 			justify-content: center;
 		}
 
-		// 返回按钮优化
-		div[style*="padding:20px 20px 20px 15%"] {
+		// 返回按钮容器优化 - 修复背景图片显示和高度
+		div[style*="padding:20px 20px 20px 15%"][style*="border-radius:27px"] {
 			width: 100% !important;
 			padding: 15px 4vw !important;
 			margin: 10px 0 !important;
 			background-size: cover !important;
+			background-position: center !important;
+			background-repeat: no-repeat !important;
+			border-radius: 15px !important;
+			min-height: 80px !important;
+		}
+
+		// 返回按钮样式优化
+		.el-button.el-icon-back {
+			width: 80px !important;
+			height: 36px !important;
+			line-height: 36px !important;
+			font-size: 13px !important;
 		}
 
 		// 主容器适配
@@ -1076,7 +1164,19 @@
 			justify-content: center !important;
 			opacity: 1 !important;
 			visibility: visible !important;
-			z-index: 10 !important;
+			z-index: 999 !important;
+			position: absolute !important;
+			top: 50% !important;
+			transform: translateY(-50%) !important;
+			-webkit-tap-highlight-color: transparent !important;
+			-webkit-touch-callout: none !important;
+			-webkit-user-select: none !important;
+			-khtml-user-select: none !important;
+			-moz-user-select: none !important;
+			-ms-user-select: none !important;
+			user-select: none !important;
+			outline: none !important;
+			box-shadow: none !important;
 		}
 
 		.el-carousel ::v-deep .el-carousel__arrow--left {
@@ -1089,11 +1189,7 @@
 			display: flex !important;
 		}
 
-		.el-carousel ::v-deep .el-carousel__arrow:hover,
-		.el-carousel ::v-deep .el-carousel__arrow:active {
-			background: rgba(254, 105, 23, 0.9) !important;
-			transform: scale(1.1) !important;
-		}
+		// 移动端移除hover效果，避免触摸后粘住
 
 		.el-carousel ::v-deep .el-carousel__arrow i {
 			color: white !important;
@@ -1455,8 +1551,18 @@
 	}
 
 	@media (max-width: 480px) {
-		div[style*="padding:20px 20px 20px 15%"] {
-			padding: 10px 15px !important;
+		div[style*="padding:20px 20px 20px 15%"][style*="border-radius:27px"] {
+			padding: 12px 20px !important;
+			border-radius: 10px !important;
+			min-height: 60px !important;
+			background-size: cover !important;
+		}
+
+		.el-button.el-icon-back {
+			width: 70px !important;
+			height: 32px !important;
+			line-height: 32px !important;
+			font-size: 12px !important;
 		}
 
 		.detail-preview .attr {
@@ -1475,7 +1581,36 @@
 		.el-carousel ::v-deep .el-carousel__arrow {
 			width: 30px !important;
 			height: 30px !important;
+			position: absolute !important;
+			top: 50% !important;
+			transform: translateY(-50%) !important;
+			background: rgba(0, 0, 0, 0.6) !important;
+			border-radius: 50% !important;
+			z-index: 999 !important;
+			display: flex !important;
+			align-items: center !important;
+			justify-content: center !important;
+			border: none !important;
+			outline: none !important;
+			box-shadow: none !important;
+			-webkit-tap-highlight-color: transparent !important;
+			-webkit-touch-callout: none !important;
+			-webkit-user-select: none !important;
+			-khtml-user-select: none !important;
+			-moz-user-select: none !important;
+			-ms-user-select: none !important;
+			user-select: none !important;
 		}
+
+		.el-carousel ::v-deep .el-carousel__arrow--left {
+			left: 8px !important;
+		}
+
+		.el-carousel ::v-deep .el-carousel__arrow--right {
+			right: 8px !important;
+		}
+
+		// 移动端移除hover效果，避免触摸后粘住
 
 		// 指示器在小屏幕上调整
 		.el-carousel ::v-deep .el-carousel__indicator {
