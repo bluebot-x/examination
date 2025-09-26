@@ -1,4 +1,4 @@
-<template>
+﻿<template>
 	<div class="main-containers">
 		<div class="body-containers">
 		<div class="top-container">
@@ -373,11 +373,11 @@ export default {
 	  .el-scrollbar {
 	    height: 100%;
 
-	    & /deep/ .scrollbar-wrapper-vertical {
+	    & ::v-deep .scrollbar-wrapper-vertical {
 	      overflow-x: hidden;
 	    }
 
-	    & /deep/ .scrollbar-wrapper-horizontal {
+	    & ::v-deep .scrollbar-wrapper-horizontal {
 	      overflow-y: hidden;
 
 	      .el-scrollbar__view {
@@ -561,34 +561,34 @@ export default {
 			}
 
 	.banner-preview {
-	  .el-carousel /deep/ .el-carousel__indicator button {
+	  .el-carousel ::v-deep .el-carousel__indicator button {
 	    width: 0;
 	    height: 0;
 	    display: none;
 	  }
 	}
 
-	.banner-preview .el-carousel /deep/ .el-carousel__container .el-carousel__arrow--left {
+	.banner-preview .el-carousel ::v-deep .el-carousel__container .el-carousel__arrow--left {
 		width: 36px;
 		font-size: 12px;
 		height: 36px;
 	}
 
-	.banner-preview .el-carousel /deep/ .el-carousel__container .el-carousel__arrow--left:hover {
+	.banner-preview .el-carousel ::v-deep .el-carousel__container .el-carousel__arrow--left:hover {
 		background: red;
 	}
 
-	.banner-preview .el-carousel /deep/ .el-carousel__container .el-carousel__arrow--right {
+	.banner-preview .el-carousel ::v-deep .el-carousel__container .el-carousel__arrow--right {
 		width: 36px;
 		font-size: 12px;
 		height: 36px;
 	}
 
-	.banner-preview .el-carousel /deep/ .el-carousel__container .el-carousel__arrow--right:hover {
+	.banner-preview .el-carousel ::v-deep .el-carousel__container .el-carousel__arrow--right:hover {
 		background: red;
 	}
 
-	.banner-preview .el-carousel /deep/ .el-carousel__indicators {
+	.banner-preview .el-carousel ::v-deep .el-carousel__indicators {
 		padding: 0;
 		margin: 0;
 		z-index: 2;
@@ -596,7 +596,7 @@ export default {
 		list-style: none;
 	}
 
-	.banner-preview .el-carousel /deep/ .el-carousel__indicators li {
+	.banner-preview .el-carousel ::v-deep .el-carousel__indicators li {
 		padding: 0;
 		margin: 0 4px;
 		background: #3554A4;
@@ -607,7 +607,7 @@ export default {
 		height: 12px;
 	}
 
-	.banner-preview .el-carousel /deep/ .el-carousel__indicators li:hover {
+	.banner-preview .el-carousel ::v-deep .el-carousel__indicators li:hover {
 		padding: 0;
 		margin: 0 4px;
 		background: #FE6917;
@@ -617,7 +617,7 @@ export default {
 		height: 12px;
 	}
 
-	.banner-preview .el-carousel /deep/ .el-carousel__indicators li.is-active {
+	.banner-preview .el-carousel ::v-deep .el-carousel__indicators li.is-active {
 		padding: 0;
 		margin: 0 4px;
 		background: #FE6917;
@@ -657,7 +657,7 @@ export default {
     }
 
 	// -------- search --------
-	.main-containers .search .select /deep/ .el-input__inner {
+	.main-containers .search .select ::v-deep .el-input__inner {
 				border: 0;
 				border-radius: 4px;
 				padding: 0 30px 0 10px;
@@ -669,7 +669,7 @@ export default {
 				height: 44px;
 			}
 
-	.main-containers .search .input /deep/ .el-input__inner {
+	.main-containers .search .input ::v-deep .el-input__inner {
 				border: 0;
 				border-radius: 4px;
 				padding: 0 10px;

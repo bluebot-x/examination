@@ -1,4 +1,4 @@
-<template>
+﻿<template>
 <div :style='{"width":"80%","padding":"20px","margin":"10px auto","position":"relative","background":"#fff"}'>
     <el-button :style='{"border":"0","cursor":"pointer","padding":"0 10px","margin":"0 auto 10px","outline":"none","color":"#fff","borderRadius":"10px","background":"#FE6917","width":"40%","lineHeight":"40px","fontSize":"14px","height":"40px"}' type="warning" size="mini" @click="backClick" class="el-icon-back">返回</el-button>
     <div class="section-title" :style='{"margin":"0 auto","color":"#fff","textAlign":"center","background":"url(http://codegen.caihongy.cn/20240120/777684ebe3104d3cb040057bea6e001c.png) center center/100% 100% no-repeat","width":"100%","fontSize":"20px","lineHeight":"54px"}'>{{title}}</div>
@@ -154,7 +154,7 @@
     margin: 0 auto;
   }
   
-  #pagination.el-pagination /deep/ .el-pagination__total {
+  #pagination.el-pagination ::v-deep .el-pagination__total {
   	  	margin: 0 10px 0 0;
   	  	color: #666;
   	  	font-weight: 400;
@@ -244,7 +244,7 @@
         }
       }
 
-      /deep/ .btn-prev, /deep/ .btn-next {
+      ::v-deep .btn-prev, ::v-deep .btn-next {
         min-width: 28px !important;
         height: 28px !important;
         line-height: 28px !important;
@@ -252,7 +252,7 @@
         margin: 0 2px !important;
       }
 
-      /deep/ .el-pagination__total {
+      ::v-deep .el-pagination__total {
         font-size: 11px !important;
         margin: 0 5px 0 0 !important;
       }
@@ -304,7 +304,7 @@
         }
       }
 
-      /deep/ .btn-prev, /deep/ .btn-next {
+      ::v-deep .btn-prev, ::v-deep .btn-next {
         min-width: 24px !important;
         height: 24px !important;
         line-height: 24px !important;
@@ -313,7 +313,7 @@
     }
   }
   
-  #pagination.el-pagination /deep/ .btn-prev {
+  #pagination.el-pagination ::v-deep .btn-prev {
   	  	border: none;
   	  	border-radius: 30px;
   	  	padding: 0;
@@ -328,7 +328,7 @@
   	  	height: 28px;
   	  }
   
-  #pagination.el-pagination /deep/ .btn-next {
+  #pagination.el-pagination ::v-deep .btn-next {
   	  	border: none;
   	  	border-radius: 30px;
   	  	padding: 0;
@@ -343,7 +343,7 @@
   	  	height: 28px;
   	  }
   
-  #pagination.el-pagination /deep/ .btn-prev:disabled {
+  #pagination.el-pagination ::v-deep .btn-prev:disabled {
   	  	border: none;
   	  	cursor: not-allowed;
   	  	border-radius: 30px;
@@ -358,7 +358,7 @@
   	  	height: 28px;
   	  }
   
-  #pagination.el-pagination /deep/ .btn-next:disabled {
+  #pagination.el-pagination ::v-deep .btn-next:disabled {
   	  	border: none;
   	  	cursor: not-allowed;
   	  	border-radius: 30px;
@@ -373,14 +373,14 @@
   	  	height: 28px;
   	  }
   
-  #pagination.el-pagination /deep/ .el-pager {
+  #pagination.el-pagination ::v-deep .el-pager {
   	  	padding: 0;
   	  	margin: 0;
   	  	display: inline-block;
   	  	vertical-align: top;
   	  }
   
-  #pagination.el-pagination /deep/ .el-pager .number {
+  #pagination.el-pagination ::v-deep .el-pager .number {
   	  	cursor: pointer;
   	  	padding: 0 4px;
   	  	margin: 0 5px;
@@ -396,7 +396,7 @@
   	  	height: 28px;
   	  }
   
-  #pagination.el-pagination /deep/ .el-pager .number:hover {
+  #pagination.el-pagination ::v-deep .el-pager .number:hover {
   	  	cursor: pointer;
   	  	padding: 0 4px;
   	  	margin: 0 5px;
@@ -412,7 +412,7 @@
   	  	height: 28px;
   	  }
   
-  #pagination.el-pagination /deep/ .el-pager .number.active {
+  #pagination.el-pagination ::v-deep .el-pager .number.active {
   	  	cursor: default;
   	  	padding: 0 4px;
   	  	margin: 0 5px;
@@ -428,7 +428,7 @@
   	  	height: 28px;
   	  }
   
-  #pagination.el-pagination /deep/ .el-pagination__sizes {
+  #pagination.el-pagination ::v-deep .el-pagination__sizes {
   	  	display: inline-block;
   	  	vertical-align: top;
   	  	font-size: 13px;
@@ -436,13 +436,13 @@
   	  	height: 28px;
   	  }
   
-  #pagination.el-pagination /deep/ .el-pagination__sizes .el-input {
+  #pagination.el-pagination ::v-deep .el-pagination__sizes .el-input {
   	  	margin: 0 5px;
   	  	width: 100px;
   	  	position: relative;
   	  }
   
-  #pagination.el-pagination /deep/ .el-pagination__sizes .el-input .el-input__inner {
+  #pagination.el-pagination ::v-deep .el-pagination__sizes .el-input .el-input__inner {
   	  	border: 1px solid #DCDFE6;
   	  	cursor: pointer;
   	  	padding: 0 25px 0 8px;
@@ -458,14 +458,14 @@
   	  	height: 28px;
   	  }
   
-  #pagination.el-pagination /deep/ .el-pagination__sizes .el-input span.el-input__suffix {
+  #pagination.el-pagination ::v-deep .el-pagination__sizes .el-input span.el-input__suffix {
   	  	top: 0;
   	  	position: absolute;
   	  	right: 0;
   	  	height: 100%;
   	  }
   
-  #pagination.el-pagination /deep/ .el-pagination__sizes .el-input .el-input__suffix .el-select__caret {
+  #pagination.el-pagination ::v-deep .el-pagination__sizes .el-input .el-input__suffix .el-select__caret {
   	  	cursor: pointer;
   	  	color: #C0C4CC;
   	  	width: 25px;
@@ -474,7 +474,7 @@
   	  	text-align: center;
   	  }
   
-  #pagination.el-pagination /deep/ .el-pagination__jump {
+  #pagination.el-pagination ::v-deep .el-pagination__jump {
   	  	margin: 0 0 0 24px;
   	  	color: #606266;
   	  	display: inline-block;
@@ -484,7 +484,7 @@
   	  	height: 28px;
   	  }
   
-  #pagination.el-pagination /deep/ .el-pagination__jump .el-input {
+  #pagination.el-pagination ::v-deep .el-pagination__jump .el-input {
   	  	border-radius: 3px;
   	  	padding: 0 2px;
   	  	margin: 0 2px;
@@ -497,7 +497,7 @@
   	  	height: 28px;
   	  }
   
-  #pagination.el-pagination /deep/ .el-pagination__jump .el-input .el-input__inner {
+  #pagination.el-pagination ::v-deep .el-pagination__jump .el-input .el-input__inner {
   	  	border: 1px solid #DCDFE6;
   	  	cursor: pointer;
   	  	padding: 0 3px;

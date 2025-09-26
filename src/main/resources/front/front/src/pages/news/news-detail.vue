@@ -1,4 +1,4 @@
-<template>
+﻿<template>
 	<div :style='{"width":"100%","margin":"0 auto","position":"relative","background":"none"}'>
 	<el-button :style='{"border":"0","cursor":"pointer","padding":"0 10px","margin":"0 auto 10px","outline":"none","color":"#fff","borderRadius":"10px","background":"#FE6917","width":"40%","lineHeight":"40px","fontSize":"14px","height":"40px"}' type="warning" size="mini" @click="backClick" class="el-icon-back">返回</el-button>
 	<div :style='{"width":"100%"}'>
@@ -304,7 +304,7 @@
 		width: 900px;
 		margin: 0 auto;
 	}
-	.editor /deep/ .avatar-uploader {
+	.editor ::v-deep .avatar-uploader {
 		height: 0;
 		line-height: 0;
 	}

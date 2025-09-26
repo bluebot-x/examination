@@ -45,177 +45,177 @@ import discussxuexiziliaoAdd from '../pages/discussxuexiziliao/add'
 
 const originalPush = VueRouter.prototype.push
 VueRouter.prototype.push = function push(location) {
-	return originalPush.call(this, location).catch(err => err)
+  return originalPush.call(this, location).catch(err => err)
 }
 
 //配置路由
 export default new VueRouter({
-	routes:[
-		{
+  routes: [
+    {
       path: '/',
-      redirect: '/index/home'
+      redirect: '/index/home',
     },
-		{
-			path: '/index',
-			component: Index,
-			children:[
-				{
-					path: 'home',
-					component: Home
-				},
-				{
-					path: 'center',
-					component: Center,
-				},
-				{
-					path: 'pay',
-					component: payList,
-				},
-				{
-					path: 'examPaper',
-					component: ExamPaper
-				},
-				{
-					path: 'examList',
-					component:ExamList
-				},
-				{
-					path: 'examRecord/:type',
-					component:ExamRecord
-				},
-				{
-					path: 'storeup',
-					component: Storeup
-				},
-				{
-					path: 'news',
-					component: News
-				},
-				{
-					path: 'newsDetail',
-					component: NewsDetail
-				},
-				{
-					path: 'yonghu',
-					component: yonghuList
-				},
-				{
-					path: 'yonghuDetail',
-					component: yonghuDetail
-				},
-				{
-					path: 'yonghuAdd',
-					component: yonghuAdd
-				},
-				{
-					path: 'jiaoshi',
-					component: jiaoshiList
-				},
-				{
-					path: 'jiaoshiDetail',
-					component: jiaoshiDetail
-				},
-				{
-					path: 'jiaoshiAdd',
-					component: jiaoshiAdd
-				},
-				{
-					path: 'ziliaoleixing',
-					component: ziliaoleixingList
-				},
-				{
-					path: 'ziliaoleixingDetail',
-					component: ziliaoleixingDetail
-				},
-				{
-					path: 'ziliaoleixingAdd',
-					component: ziliaoleixingAdd
-				},
-				{
-					path: 'xuexiziliao',
-					component: xuexiziliaoList
-				},
-				{
-					path: 'xuexiziliaoDetail',
-					component: xuexiziliaoDetail
-				},
-				{
-					path: 'xuexiziliaoAdd',
-					component: xuexiziliaoAdd
-				},
-				{
-					path: 'kaoshixinxi',
-					component: kaoshixinxiList
-				},
-				{
-					path: 'kaoshixinxiDetail',
-					component: kaoshixinxiDetail
-				},
-				{
-					path: 'kaoshixinxiAdd',
-					component: kaoshixinxiAdd
-				},
-				{
-					path: 'newstype',
-					component: newstypeList
-				},
-				{
-					path: 'newstypeDetail',
-					component: newstypeDetail
-				},
-				{
-					path: 'newstypeAdd',
-					component: newstypeAdd
-				},
-				{
-					path: 'aboutus',
-					component: aboutusList
-				},
-				{
-					path: 'aboutusDetail',
-					component: aboutusDetail
-				},
-				{
-					path: 'aboutusAdd',
-					component: aboutusAdd
-				},
-				{
-					path: 'systemintro',
-					component: systemintroList
-				},
-				{
-					path: 'systemintroDetail',
-					component: systemintroDetail
-				},
-				{
-					path: 'systemintroAdd',
-					component: systemintroAdd
-				},
-				{
-					path: 'discussxuexiziliao',
-					component: discussxuexiziliaoList
-				},
-				{
-					path: 'discussxuexiziliaoDetail',
-					component: discussxuexiziliaoDetail
-				},
-				{
-					path: 'discussxuexiziliaoAdd',
-					component: discussxuexiziliaoAdd
-				},
-			]
-		},
-		{
-			path: '/login',
-			component: Login
-		},
-		{
-			path: '/register',
-			component: Register
-		},
-		{
-			path: '/exam',
-			component: Exam
-		}
-	]
+    {
+      path: '/index',
+      component: Index,
+      children: [
+        {
+          path: 'home',
+          component: Home,
+        },
+        {
+          path: 'center',
+          component: Center,
+        },
+        {
+          path: 'pay',
+          component: payList,
+        },
+        {
+          path: 'examPaper',
+          component: ExamPaper,
+        },
+        {
+          path: 'examList',
+          component: ExamList,
+        },
+        {
+          path: 'examRecord/:type',
+          component: ExamRecord,
+        },
+        {
+          path: 'storeup',
+          component: Storeup,
+        },
+        {
+          path: 'news',
+          component: News,
+        },
+        {
+          path: 'newsDetail',
+          component: NewsDetail,
+        },
+        {
+          path: 'yonghu',
+          component: yonghuList,
+        },
+        {
+          path: 'yonghuDetail',
+          component: yonghuDetail,
+        },
+        {
+          path: 'yonghuAdd',
+          component: yonghuAdd,
+        },
+        {
+          path: 'jiaoshi',
+          component: jiaoshiList,
+        },
+        {
+          path: 'jiaoshiDetail',
+          component: jiaoshiDetail,
+        },
+        {
+          path: 'jiaoshiAdd',
+          component: jiaoshiAdd,
+        },
+        {
+          path: 'ziliaoleixing',
+          component: ziliaoleixingList,
+        },
+        {
+          path: 'ziliaoleixingDetail',
+          component: ziliaoleixingDetail,
+        },
+        {
+          path: 'ziliaoleixingAdd',
+          component: ziliaoleixingAdd,
+        },
+        {
+          path: 'xuexiziliao',
+          component: xuexiziliaoList,
+        },
+        {
+          path: 'xuexiziliaoDetail',
+          component: xuexiziliaoDetail,
+        },
+        {
+          path: 'xuexiziliaoAdd',
+          component: xuexiziliaoAdd,
+        },
+        {
+          path: 'kaoshixinxi',
+          component: kaoshixinxiList,
+        },
+        {
+          path: 'kaoshixinxiDetail',
+          component: kaoshixinxiDetail,
+        },
+        {
+          path: 'kaoshixinxiAdd',
+          component: kaoshixinxiAdd,
+        },
+        {
+          path: 'newstype',
+          component: newstypeList,
+        },
+        {
+          path: 'newstypeDetail',
+          component: newstypeDetail,
+        },
+        {
+          path: 'newstypeAdd',
+          component: newstypeAdd,
+        },
+        {
+          path: 'aboutus',
+          component: aboutusList,
+        },
+        {
+          path: 'aboutusDetail',
+          component: aboutusDetail,
+        },
+        {
+          path: 'aboutusAdd',
+          component: aboutusAdd,
+        },
+        {
+          path: 'systemintro',
+          component: systemintroList,
+        },
+        {
+          path: 'systemintroDetail',
+          component: systemintroDetail,
+        },
+        {
+          path: 'systemintroAdd',
+          component: systemintroAdd,
+        },
+        {
+          path: 'discussxuexiziliao',
+          component: discussxuexiziliaoList,
+        },
+        {
+          path: 'discussxuexiziliaoDetail',
+          component: discussxuexiziliaoDetail,
+        },
+        {
+          path: 'discussxuexiziliaoAdd',
+          component: discussxuexiziliaoAdd,
+        },
+      ],
+    },
+    {
+      path: '/login',
+      component: Login,
+    },
+    {
+      path: '/register',
+      component: Register,
+    },
+    {
+      path: '/exam',
+      component: Exam,
+    },
+  ],
 })

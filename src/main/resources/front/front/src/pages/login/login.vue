@@ -1,4 +1,4 @@
-<template>
+﻿<template>
 <div>
 	<div class="mobile-login-container">
 		<el-form ref="loginForm" :model="loginForm" class="mobile-login-form" :rules="rules">
@@ -231,7 +231,7 @@ export default {
 				margin: 0 auto 30px;
 				order: 2;
 
-				/deep/ .el-form-item__content {
+				::v-deep .el-form-item__content {
 					display: flex;
 					flex-direction: column;
 				}
@@ -264,7 +264,7 @@ export default {
 			}
 
 			// Element UI 组件样式覆盖 - 保持原有风格
-			/deep/ .el-select {
+			::v-deep .el-select {
 				width: 100%;
 
 				.el-input__inner {
@@ -285,7 +285,7 @@ export default {
 				margin: 20px auto 30px;
 				order: 4;
 
-				/deep/ .el-form-item__content {
+				::v-deep .el-form-item__content {
 					display: flex;
 					justify-content: center;
 				}
@@ -362,7 +362,7 @@ export default {
 					padding: 12px;
 				}
 
-				/deep/ .el-select .el-input__inner {
+				::v-deep .el-select .el-input__inner {
 					height: 45px;
 					font-size: 16px;
 					padding: 12px;

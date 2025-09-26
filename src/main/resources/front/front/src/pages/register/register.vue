@@ -1,4 +1,4 @@
-<template>
+﻿<template>
 	<div>
 
 	<div class="mobile-register-container">
@@ -292,7 +292,7 @@ export default {
 				margin: 0 auto 20px;
 				height: auto;
 
-				/deep/ .el-form-item__content {
+				::v-deep .el-form-item__content {
 					display: flex;
 					flex-direction: column;
 				}
@@ -304,7 +304,7 @@ export default {
 				margin: 0 auto 20px;
 				height: auto;
 
-				/deep/ .el-form-item__content {
+				::v-deep .el-form-item__content {
 					display: flex;
 					flex-direction: column;
 				}
@@ -316,7 +316,7 @@ export default {
 				margin: 0 auto 20px;
 				height: auto;
 
-				/deep/ .el-form-item__content {
+				::v-deep .el-form-item__content {
 					display: flex;
 					flex-direction: column;
 				}
@@ -335,7 +335,7 @@ export default {
 			}
 
 			// Element UI 输入框样式覆盖 - 保持原有风格
-			/deep/ .el-input {
+			::v-deep .el-input {
 				width: 100%;
 
 				.el-input__inner {
@@ -353,7 +353,7 @@ export default {
 
 			// Select 下拉框样式
 			.mobile-select-item {
-				/deep/ .el-select {
+				::v-deep .el-select {
 					width: 100%;
 
 					.el-input__inner {
@@ -372,7 +372,7 @@ export default {
 
 			// 文件上传组件样式优化 - 保持原有风格
 			.mobile-upload-item {
-				/deep/ .el-upload {
+				::v-deep .el-upload {
 					width: 100%;
 
 					&--picture-card {
@@ -418,7 +418,7 @@ export default {
 					}
 				}
 
-				/deep/ .el-upload-list {
+				::v-deep .el-upload-list {
 					.el-upload-list__item {
 						border: 2px solid #FE6917;
 						cursor: pointer;
@@ -506,22 +506,22 @@ export default {
 					margin-bottom: 15px;
 				}
 
-				/deep/ .el-input .el-input__inner {
+				::v-deep .el-input .el-input__inner {
 					height: 45px;
 					font-size: 16px;
 					padding: 12px;
 				}
 
-				.mobile-select-item /deep/ .el-select .el-input__inner {
+				.mobile-select-item ::v-deep .el-select .el-input__inner {
 					height: 45px;
 					font-size: 16px;
 					padding: 12px;
 				}
 
 				.mobile-upload-item {
-					/deep/ .upload .upload-img,
-					/deep/ .el-upload-list .el-upload-list__item,
-					/deep/ .el-upload .el-icon-plus {
+					::v-deep .upload .upload-img,
+					::v-deep .el-upload-list .el-upload-list__item,
+					::v-deep .el-upload .el-icon-plus {
 						width: 100px;
 						height: 40px;
 						line-height: 40px;
@@ -561,13 +561,13 @@ export default {
 					margin-bottom: 12px;
 				}
 
-				/deep/ .el-input .el-input__inner {
+				::v-deep .el-input .el-input__inner {
 					height: 42px;
 					font-size: 15px;
 					padding: 10px;
 				}
 
-				.mobile-select-item /deep/ .el-select .el-input__inner {
+				.mobile-select-item ::v-deep .el-select .el-input__inner {
 					height: 42px;
 					font-size: 15px;
 					padding: 10px;
