@@ -24,7 +24,15 @@
   </div>
 </template>
 <script>
-// 工具栏配置
+// 移动端简化工具栏配置
+const mobileToolbarOptions = [
+  ["bold", "italic"], // 仅保留粗体、斜体
+  [{ list: "ordered" }, { list: "bullet" }], // 有序、无序列表
+  ["link"], // 链接
+  ["clean"] // 清除格式
+];
+
+// 完整工具栏配置
 const toolbarOptions = [
   ["bold", "italic", "underline", "strike"], // 加粗 斜体 下划线 删除线
   ["blockquote", "code-block"], // 引用  代码块
@@ -72,12 +80,13 @@ export default {
       baseUrl: config.baseUrl,
       content: this.value,
       quillUpdateImg: false, // 根据图片上传状态来确定是否显示loading动画，刚开始是false,不显示
+      isMobile: window.innerWidth <= 768, // 检测是否为移动端
       editorOption: {
         placeholder: "",
         theme: "snow", // or 'bubble'
         modules: {
           toolbar: {
-            container: toolbarOptions,
+            container: window.innerWidth <= 768 ? mobileToolbarOptions : toolbarOptions,
             handlers: {
               image: function(value) {
                 if (value) {

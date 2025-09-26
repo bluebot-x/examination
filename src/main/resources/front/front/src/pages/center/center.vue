@@ -120,7 +120,7 @@
 	</div>
 
 	<!-- H5移动端功能网格 -->
-	<div class="mobile-function-grid">
+	<div class="mobile-function-grid" v-show="isMobile">
 		<div class="function-item" @click="handleMobileClick('个人中心')">
 			<i class="el-icon-user"></i>
 			<span>个人中心</span>
@@ -374,9 +374,12 @@
         userTableName: localStorage.getItem('UserTableName'),
         dynamicProp: {},
         mobileActiveTab: null, // 移动端当前显示的标签：null（不显示）, info, password
+        isMobile: false, // 移动端检测
       }
     },
     created() {
+		this.checkMobile();
+		window.addEventListener('resize', this.checkMobile);
 		let menus = menu.list()
 		for(let x in menus){
 			if(menus[x].tableName == this.userTableName){
@@ -438,6 +441,9 @@
 
       this.init();
       this.sessionForm = JSON.parse(localStorage.getItem('sessionForm'))
+    },
+    beforeDestroy() {
+      window.removeEventListener('resize', this.checkMobile);
     },
     //方法集合
     methods: {
@@ -609,6 +615,9 @@
 			default:
 				this.$router.push(`/index/${functionName}?centerType=1`);
 		  }
+	  },
+	  checkMobile() {
+		this.isMobile = window.innerWidth <= 768;
 	  }
     }
   }

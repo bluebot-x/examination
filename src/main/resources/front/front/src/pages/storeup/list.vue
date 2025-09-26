@@ -1,5 +1,5 @@
 ﻿<template>
-<div :style='{"width":"80%","padding":"20px","margin":"10px auto","position":"relative","background":"#fff"}'>
+<div class="storeup-container" :style='{"width":"80%","padding":"20px","margin":"10px auto","position":"relative","background":"#fff"}'>
     <el-button :style='{"border":"0","cursor":"pointer","padding":"0 10px","margin":"0 auto 10px","outline":"none","color":"#fff","borderRadius":"10px","background":"#FE6917","width":"40%","lineHeight":"40px","fontSize":"14px","height":"40px"}' type="warning" size="mini" @click="backClick" class="el-icon-back">返回</el-button>
     <div v-if="storeupType==1" class="section-title" :style='{"margin":"0 auto","color":"#fff","textAlign":"center","background":"url(http://codegen.caihongy.cn/20240120/777684ebe3104d3cb040057bea6e001c.png) center center/100% 100% no-repeat","width":"100%","fontSize":"20px","lineHeight":"54px"}'>我的收藏</div>
     <el-form :inline="true" :model="formSearch" class="formSearch">
@@ -327,11 +327,12 @@
 
 	// H5移动端适配
 	@media (max-width: 768px) {
-		// 整体容器
-		div[style*="width:80%"] {
-			width: 95% !important;
-			padding: 10px !important;
-			margin: 5px auto !important;
+		// 整体容器宽度修复
+		.storeup-container {
+			width: 100% !important;
+			padding: 4vw !important;
+			margin: 0 !important;
+			box-sizing: border-box !important;
 		}
 
 		// 返回按钮
@@ -354,12 +355,17 @@
 		.formSearch {
 			text-align: center !important;
 			margin-bottom: 15px !important;
+			display: flex !important;
+			justify-content: center !important;
+			align-items: center !important;
+			gap: 10px !important;
 
 			.el-form-item {
-				margin-bottom: 10px !important;
+				margin-bottom: 0 !important;
+				margin-right: 0 !important;
 
 				.el-input {
-					width: 200px !important;
+					width: 250px !important;
 				}
 
 				.el-button {
@@ -426,24 +432,27 @@
 	}
 
 	@media (max-width: 480px) {
-		// 超小屏幕 - 单列显示
-		div[style*="width:80%"] {
-			width: 98% !important;
-			padding: 8px !important;
+		// 超小屏幕优化
+		.storeup-container {
+			width: 100% !important;
+			padding: 3vw !important;
 		}
 
 		.formSearch {
+			flex-wrap: wrap !important;
+			gap: 8px !important;
+
 			.el-form-item {
-				display: block !important;
-				text-align: center !important;
+				margin-bottom: 0 !important;
+				margin-right: 0 !important;
 
 				.el-input {
-					width: 180px !important;
-					margin-bottom: 8px !important;
+					width: 220px !important;
 				}
 
 				.el-button {
-					width: 120px !important;
+					padding: 8px 12px !important;
+					font-size: 12px !important;
 				}
 			}
 		}

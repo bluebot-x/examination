@@ -1,10 +1,47 @@
 ﻿<template>
-<div :style='{"width":"80%","padding":"20px","margin":"10px auto","position":"relative","background":"#fff"}'>
+<div class="exam-record-container" :style='{"width":"80%","padding":"20px","margin":"10px auto","position":"relative","background":"#fff"}'>
     <el-button :style='{"border":"0","cursor":"pointer","padding":"0 10px","margin":"0 auto 10px","outline":"none","color":"#fff","borderRadius":"10px","background":"#FE6917","width":"40%","lineHeight":"40px","fontSize":"14px","height":"40px"}' type="warning" size="mini" @click="backClick" class="el-icon-back">返回</el-button>
     <div class="section-title" :style='{"margin":"0 auto","color":"#fff","textAlign":"center","background":"url(http://codegen.caihongy.cn/20240120/777684ebe3104d3cb040057bea6e001c.png) center center/100% 100% no-repeat","width":"100%","fontSize":"20px","lineHeight":"54px"}'>{{title}}</div>
+
+    <!-- 移动端卡片布局 -->
+    <div class="mobile-record-list" v-show="isMobile">
+      <div class="record-card" v-for="(item, index) in tableData" :key="index">
+        <div class="card-header">
+          <span class="question-number">第{{ index + 1 }}题</span>
+          <el-tag type="success" v-if="item.type==0">单选题</el-tag>
+          <el-tag type="warning" v-if="item.type==1">多选题</el-tag>
+          <el-tag type="info" v-if="item.type==2">判断题</el-tag>
+          <el-tag type="primary" v-if="item.type==3">填空题</el-tag>
+          <el-tag type="danger" v-if="item.type==4">主观题</el-tag>
+          <span class="score">{{ item.score }}分</span>
+        </div>
+        <div class="card-body">
+          <div class="question-title">{{ item.questionname }}</div>
+          <div class="answer-section">
+            <div class="answer-item">
+              <span class="answer-label">正确答案:</span>
+              <span class="answer-value correct">{{ item.right }}</span>
+            </div>
+            <div class="answer-item">
+              <span class="answer-label">考生答案:</span>
+              <span class="answer-value user">{{ item.myanswer }}</span>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer">
+          <span class="paper-name">{{ item.papername }}</span>
+          <span class="final-score" :class="item.myscore > 0 ? 'pass' : 'fail'">
+            得分: {{ item.myscore }}分
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 桌面端表格布局 -->
     <el-table
       :data="tableData"
-      style="width: 100%">
+      style="width: 100%"
+      v-show="!isMobile">
       <el-table-column
         label="在线考试名称"
         prop="papername">
@@ -76,11 +113,17 @@
         tableData: [],
         total: 1,
         pageSize: 10,pageSizes: [10,20,30,50],
-        totalPage: 1
+        totalPage: 1,
+        isMobile: false
       }
     },
     created() {
       this.getExamRecord(1);
+      this.checkMobile();
+      window.addEventListener('resize', this.checkMobile);
+    },
+    beforeDestroy() {
+      window.removeEventListener('resize', this.checkMobile);
     },
     methods: {
       backClick() {
@@ -143,6 +186,9 @@
       },
       handleView(index, row) {
         this.$router.push({path: '/index/examRecord', query: {id: row.id}})
+      },
+      checkMobile() {
+        this.isMobile = window.innerWidth <= 768;
       }
     }
   }
@@ -167,6 +213,138 @@
 
   // H5移动端适配
   @media (max-width: 768px) {
+    // 整体容器宽度修复
+    .exam-record-container {
+      width: 100% !important;
+      padding: 4vw !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
+    }
+
+    // 移动端卡片布局
+    .mobile-record-list {
+      margin-top: 20px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .record-card {
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      margin-bottom: 15px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      border: 1px solid #eee;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+
+    .question-number {
+      font-size: 14px;
+      font-weight: 600;
+      color: #3554A4;
+    }
+
+    .score {
+      margin-left: auto;
+      font-size: 14px;
+      font-weight: 600;
+      color: #FE6917;
+    }
+
+    .card-body {
+      margin-bottom: 12px;
+    }
+
+    .question-title {
+      font-size: 14px;
+      color: #333;
+      line-height: 1.6;
+      margin-bottom: 12px;
+      padding: 10px;
+      background: #f8f9fa;
+      border-radius: 4px;
+    }
+
+    .answer-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .answer-item {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .answer-label {
+      font-size: 12px;
+      color: #666;
+      font-weight: 500;
+    }
+
+    .answer-value {
+      font-size: 13px;
+      padding: 8px;
+      border-radius: 4px;
+      line-height: 1.5;
+    }
+
+    .answer-value.correct {
+      background: #f0f9ff;
+      color: #1890ff;
+      border: 1px solid #d6e4ff;
+    }
+
+    .answer-value.user {
+      background: #fff7e6;
+      color: #fa8c16;
+      border: 1px solid #ffd591;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      border-top: 1px solid #f0f0f0;
+      gap: 10px;
+    }
+
+    .paper-name {
+      font-size: 12px;
+      color: #999;
+      flex: 1;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .final-score {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .final-score.pass {
+      color: #52c41a;
+    }
+
+    .final-score.fail {
+      color: #ff4d4f;
+    }
     // 整体容器
     div[style*="width:80%"] {
       width: 95% !important;
@@ -260,10 +438,10 @@
   }
 
   @media (max-width: 480px) {
-    // 超小屏幕 - 严重压缩表格显示
-    div[style*="width:80%"] {
-      width: 98% !important;
-      padding: 8px !important;
+    // 超小屏幕优化
+    .exam-record-container {
+      width: 100% !important;
+      padding: 3vw !important;
     }
 
     .el-table {

@@ -1,10 +1,40 @@
 ﻿<template>
-<div :style='{"width":"80%","padding":"20px","margin":"10px auto","position":"relative","background":"#fff"}'>
+<div class="exam-list-container" :style='{"width":"80%","padding":"20px","margin":"10px auto","position":"relative","background":"#fff"}'>
     <el-button :style='{"border":"0","cursor":"pointer","padding":"0 10px","margin":"0 auto 10px","outline":"none","color":"#fff","borderRadius":"10px","background":"#FE6917","width":"40%","lineHeight":"40px","fontSize":"14px","height":"40px"}' type="warning" size="mini" @click="backClick" class="el-icon-back">返回</el-button>
     <div class="section-title" :style='{"margin":"0 auto","color":"#fff","textAlign":"center","background":"url(http://codegen.caihongy.cn/20240120/777684ebe3104d3cb040057bea6e001c.png) center center/100% 100% no-repeat","width":"100%","fontSize":"20px","lineHeight":"54px"}'>考试</div>
+
+    <!-- 移动端卡片布局 -->
+    <div class="mobile-exam-record-list" v-show="isMobile">
+      <div class="exam-record-card" v-for="(item, index) in tableData" :key="index">
+        <div class="record-info">
+          <h3 class="exam-name">{{ item.papername }}</h3>
+          <div class="record-details">
+            <div class="score-info">
+              <span class="label">考试得分:</span>
+              <el-tag v-if="item.myscore==0&&item.ismark==0" type="danger">{{item.myscore}}</el-tag>
+              <el-tag v-else-if="item.myscore>0&&item.ismark==0" type="success">{{item.myscore}}</el-tag>
+              <el-tag v-else-if="item.ismark>0" type="warning">批阅中</el-tag>
+            </div>
+            <div class="accuracy-info" v-if="item.ismark==0">
+              <span class="label">准确率:</span>
+              <el-tag type="success">{{(item.accuracy * 100).toFixed(0)}}%</el-tag>
+              <span class="label">错误率:</span>
+              <el-tag type="danger">{{((1 - Number(item.accuracy)) * 100).toFixed(0)}}%</el-tag>
+            </div>
+          </div>
+        </div>
+        <div class="record-actions">
+          <el-button type="danger" size="small" @click="handleView(index, item)">查看</el-button>
+          <el-button v-if="isAuth('examrecord','批卷')&&item.ismark>0" type="primary" size="small" @click="gradeClick(item)">批卷</el-button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 桌面端表格布局 -->
     <el-table
       :data="tableData"
-      style="width: 100%">
+      style="width: 100%"
+      v-show="!isMobile">
       <el-table-column
         label="在线考试名称"
         prop="papername">
@@ -101,11 +131,17 @@
 		pageSizes: [10,20,30,50],
         totalPage: 1,
 		gradeList: [],
-		gradeVisible: false
+		gradeVisible: false,
+		isMobile: false
       }
     },
     created() {
       this.getExamList(1);
+      this.checkMobile();
+      window.addEventListener('resize', this.checkMobile);
+    },
+    beforeDestroy() {
+      window.removeEventListener('resize', this.checkMobile);
     },
     methods: {
       backClick() {
@@ -167,6 +203,9 @@
 			item.ismark = 1
 			this.$http.post('examrecord/update',item).then(res=>{})
 		},
+		checkMobile() {
+			this.isMobile = window.innerWidth <= 768;
+		},
     }
   }
 </script>
@@ -190,6 +229,77 @@
 
   // H5移动端适配
   @media (max-width: 768px) {
+    // 整体容器宽度修复
+    .exam-list-container {
+      width: 100% !important;
+      padding: 4vw !important;
+      margin: 0 !important;
+      box-sizing: border-box !important;
+    }
+
+    // 移动端卡片布局
+    .mobile-exam-record-list {
+      margin-top: 20px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .exam-record-card {
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+      margin-bottom: 15px;
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      border: 1px solid #eee;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .record-info {
+      margin-bottom: 15px;
+    }
+
+    .exam-name {
+      font-size: 16px;
+      color: #333;
+      margin: 0 0 12px 0;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .record-details {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .score-info, .accuracy-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .label {
+      font-size: 13px;
+      color: #666;
+      white-space: nowrap;
+    }
+
+    .record-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .record-actions .el-button {
+      flex: none;
+      min-height: 36px;
+      padding: 8px 16px;
+      font-size: 13px;
+    }
     // 整体容器
     div[style*="width:80%"] {
       width: 95% !important;
@@ -269,10 +379,40 @@
   }
 
   @media (max-width: 480px) {
+    // 移动端卡片布局优化
+    .exam-record-card {
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .exam-name {
+      font-size: 15px;
+      margin-bottom: 10px;
+    }
+
+    .score-info, .accuracy-info {
+      gap: 6px;
+    }
+
+    .label {
+      font-size: 12px;
+    }
+
+    .record-actions {
+      gap: 8px;
+    }
+
+    .record-actions .el-button {
+      flex: 1;
+      min-height: 40px;
+      font-size: 14px;
+      padding: 10px 12px;
+    }
+
     // 超小屏幕优化
-    div[style*="width:80%"] {
-      width: 98% !important;
-      padding: 8px !important;
+    .exam-list-container {
+      width: 100% !important;
+      padding: 3vw !important;
     }
 
     .el-table {

@@ -114,7 +114,7 @@
 				  :hide-on-single-page="false"
 				  :layout='["prev","pager","next"].join()'
 				  :total="total"
-				  :style='{"padding":"0","margin":"10px auto","whiteSpace":"nowrap","color":"#333","textAlign":"center","width":"1200px","fontWeight":"500"}'
+				  :style='{"padding":"0","margin":"10px auto","whiteSpace":"nowrap","color":"#333","textAlign":"center","width":"100%","fontWeight":"500"}'
 				  @current-change="curChange"
 				  @prev-click="prevClick"
 				  @next-click="nextClick"
@@ -942,17 +942,29 @@
 
 	// 移动端适配
 	@media (max-width: 768px) {
+		// 通用图标适配
+		.iconfont {
+			font-size: 18px;
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+		}
+
 		// 返回按钮优化
 		div[style*="padding:20px 20px 20px 15%"] {
 			width: 100% !important;
-			padding: 15px 20px !important;
+			padding: 15px 4vw !important;
+			margin: 10px 0 !important;
+			background-size: cover !important;
 		}
 
+		// 主容器适配
 		.detail-preview {
 			width: 100% !important;
-			padding: 0 !important;
+			padding: 0 4vw !important;
 			margin: 0 !important;
 			flex-direction: column !important;
+			position: relative !important;
 		}
 
 		.detail-preview .attr {
@@ -1022,21 +1034,156 @@
 			font-weight: 600 !important;
 		}
 
+		// 轮播图适配 - 专门修复图片尺寸问题
 		.el-carousel {
 			width: 100% !important;
-			height: 280px !important;
+			height: 50vw !important;
+			max-height: 300px !important;
+			min-height: 200px !important;
 			order: 1 !important;
 			padding: 0 !important;
-			margin: 0 !important;
+			margin: 0 0 20px 0 !important;
+			border-radius: 12px !important;
+			overflow: hidden !important;
 		}
 
 		.el-carousel .el-carousel-item {
-			border-radius: 0 !important;
+			border-radius: 12px !important;
+			overflow: hidden !important;
+			width: 100% !important;
+			height: 100% !important;
 		}
 
+		.el-carousel .el-carousel-item img {
+			width: 100% !important;
+			height: 100% !important;
+			object-fit: cover !important;
+			object-position: center !important;
+			display: block !important;
+		}
+
+		// 轮播图控制按钮适配 - 强制在移动端显示左右箭头
+		.el-carousel ::v-deep .el-carousel__arrow {
+			width: 36px !important;
+			height: 36px !important;
+			background: rgba(0, 0, 0, 0.6) !important;
+			border: none !important;
+			border-radius: 50% !important;
+			color: white !important;
+			font-size: 18px !important;
+			display: flex !important;
+			align-items: center !important;
+			justify-content: center !important;
+			opacity: 1 !important;
+			visibility: visible !important;
+			z-index: 10 !important;
+		}
+
+		.el-carousel ::v-deep .el-carousel__arrow--left {
+			left: 10px !important;
+			display: flex !important;
+		}
+
+		.el-carousel ::v-deep .el-carousel__arrow--right {
+			right: 10px !important;
+			display: flex !important;
+		}
+
+		.el-carousel ::v-deep .el-carousel__arrow:hover,
+		.el-carousel ::v-deep .el-carousel__arrow:active {
+			background: rgba(254, 105, 23, 0.9) !important;
+			transform: scale(1.1) !important;
+		}
+
+		.el-carousel ::v-deep .el-carousel__arrow i {
+			color: white !important;
+			font-size: 16px !important;
+		}
+
+		// 强制显示箭头（覆盖Element UI默认隐藏行为）
+		.el-carousel[data-arrow="always"] ::v-deep .el-carousel__arrow {
+			display: flex !important;
+		}
+
+		// 轮播图指示器适配
+		.el-carousel ::v-deep .el-carousel__indicators {
+			bottom: 10px !important;
+		}
+
+		.el-carousel ::v-deep .el-carousel__indicator {
+			width: 30px !important;
+			height: 6px !important;
+		}
+
+		.el-carousel ::v-deep .el-carousel__indicator button {
+			width: 100% !important;
+			height: 100% !important;
+			border-radius: 3px !important;
+			background: rgba(255, 255, 255, 0.4) !important;
+		}
+
+		.el-carousel ::v-deep .el-carousel__indicator.is-active button {
+			background: #FE6917 !important;
+		}
+
+		// 移动端强制显示左右箭头
+		.el-carousel ::v-deep .el-carousel__arrow--left,
+		.el-carousel ::v-deep .el-carousel__arrow--right {
+			display: flex !important;
+			opacity: 1 !important;
+			visibility: visible !important;
+		}
+
+		// 收藏按钮强制适配
+		div[style*="收藏"] {
+			width: 100% !important;
+			padding: 12px 20px !important;
+			margin: 15px 0 0 0 !important;
+			border-radius: 25px !important;
+			background: linear-gradient(45deg, #FE6917, #ff8a50) !important;
+			box-shadow: 0 4px 15px rgba(254, 105, 23, 0.3) !important;
+			text-align: center !important;
+			min-height: 44px !important;
+			display: flex !important;
+			align-items: center !important;
+			justify-content: center !important;
+		}
+
+		// 下载按钮适配
+		div[style*="点击下载"] .el-button {
+			width: 100% !important;
+			padding: 12px 20px !important;
+			min-height: 44px !important;
+			border-radius: 25px !important;
+			font-size: 16px !important;
+		}
+
+		// 强制覆盖内联样式
+		div[style*="width:60%"] {
+			width: 100% !important;
+		}
+
+		div[style*="width:55%"] {
+			width: 100% !important;
+		}
+
+		div[style*="width:45%"] {
+			width: 100% !important;
+		}
+
+		div[style*="width:80%"] {
+			width: 100% !important;
+			padding: 0 4vw !important;
+		}
+
+		// Tab选项卡强制适配
 		.detail.el-tabs {
 			width: 100% !important;
 			order: 3 !important;
+			background: white !important;
+			margin: 20px 0 !important;
+			border-radius: 12px !important;
+			box-shadow: 0 2px 8px rgba(0,0,0,0.08) !important;
 		}
 
 		.detail.el-tabs ::v-deep .el-tabs__header {
@@ -1052,17 +1199,166 @@
 			font-weight: 600 !important;
 		}
 
+		// 针对具体HTML结构的移动端优化
 		.detail.el-tabs ::v-deep .el-tabs__content {
-			padding: 20px !important;
-			min-height: 300px !important;
+			padding: 5px !important;
+		}
+
+		// 评论表单容器 - 覆盖内联样式
+		.detail.el-tabs .add.comment {
+			padding: 8px !important;
+			margin: 0 !important;
+		}
+
+		// 表单项容器 - 覆盖内联display:flex
+		.detail.el-tabs .add .item {
+			display: flex !important;
+			flex-direction: column !important;
+			width: 100% !important;
+			height: auto !important;
+		}
+
+		// 按钮容器 - 覆盖内联padding，确保一行显示
+		.detail.el-tabs .add .btn {
+			padding: 0 !important;
+			margin: 15px 0 0 0 !important;
+			display: flex !important;
+			flex-direction: row !important;
+			gap: 15px !important;
+			justify-content: center !important;
+			width: 100% !important;
+		}
+
+		// 移动端按钮容器内容区域
+		.detail.el-tabs .add .btn ::v-deep .el-form-item__content {
+			display: flex !important;
+			justify-content: flex-start !important;
+			align-items: center !important;
+			width: 100% !important;
+			padding: 10px 0 !important;
+			gap: 15px !important;
+			flex-wrap: nowrap !important;
+		}
+
+		// 按钮样式调整 - 确保两个按钮能在一行显示
+		.detail.el-tabs .add .btn ::v-deep .el-button {
+			flex: none !important;
+			width: calc(50% - 10px) !important;
+			min-width: 100px !important;
+			margin: 0 5px 0 0 !important;
+			padding: 12px 10px !important;
+			border-radius: 25px !important;
+			font-size: 14px !important;
+			line-height: 1.2 !important;
+			height: 40px !important;
+		}
+
+		// 最后一个按钮去掉右边距
+		.detail.el-tabs .add .btn ::v-deep .el-button:last-child {
+			margin-right: 0 !important;
 		}
 
 		.detail.el-tabs .add ::v-deep .el-form-item__label {
 			width: 100% !important;
 			text-align: left !important;
-			margin-bottom: 10px;
+			margin-bottom: 8px !important;
 			font-weight: 600 !important;
 			color: #3554A4 !important;
+			padding: 0 !important;
+		}
+
+		.detail.el-tabs .add ::v-deep .el-form-item {
+			flex-direction: column !important;
+			align-items: flex-start !important;
+			margin-bottom: 15px !important;
+		}
+
+		.detail.el-tabs .add ::v-deep .el-form-item__content {
+			width: 100% !important;
+			margin-left: 0 !important;
+		}
+
+		// 富文本编辑器(Quill)移动端适配 - 重新优化
+		.detail.el-tabs .add ::v-deep .editor {
+			width: 100% !important;
+			border-radius: 8px !important;
+			overflow: hidden !important;
+		}
+
+		.detail.el-tabs .add ::v-deep .editor .ql-container {
+			height: 250px !important;
+			font-size: 16px !important;
+		}
+
+		.detail.el-tabs .add ::v-deep .editor .ql-editor {
+			min-height: 200px !important;
+			font-size: 16px !important;
+			line-height: 1.6 !important;
+			padding: 16px !important;
+		}
+
+		.detail.el-tabs .add ::v-deep .editor .ql-toolbar {
+			border-bottom: 1px solid #ddd !important;
+			padding: 12px 8px !important;
+			background: #f8f9fa !important;
+			display: flex !important;
+			flex-wrap: wrap !important;
+			gap: 4px !important;
+		}
+
+		.detail.el-tabs .add ::v-deep .editor .ql-toolbar .ql-formats {
+			margin: 0 !important;
+			display: flex !important;
+			flex-wrap: wrap !important;
+			gap: 2px !important;
+		}
+
+		// 工具栏按钮适中尺寸 - 减小占用空间
+		.detail.el-tabs .add ::v-deep .editor .ql-toolbar button {
+			width: 32px !important;
+			height: 32px !important;
+			padding: 0 !important;
+			margin: 1px !important;
+			border-radius: 4px !important;
+			border: 1px solid transparent !important;
+			background: transparent !important;
+			display: flex !important;
+			align-items: center !important;
+			justify-content: center !important;
+			font-size: 14px !important;
+		}
+
+		.detail.el-tabs .add ::v-deep .editor .ql-toolbar button:hover {
+			background: #e9ecef !important;
+		}
+
+		.detail.el-tabs .add ::v-deep .editor .ql-toolbar button.ql-active {
+			background: #007bff !important;
+			color: white !important;
+		}
+
+		// 下拉选择器适中尺寸
+		.detail.el-tabs .add ::v-deep .editor .ql-toolbar .ql-picker {
+			height: 32px !important;
+			line-height: 32px !important;
+			min-width: 80px !important;
+			border: 1px solid #dee2e6 !important;
+			border-radius: 4px !important;
+			background: white !important;
+		}
+
+		.detail.el-tabs .add ::v-deep .editor .ql-toolbar .ql-picker-label {
+			padding: 0 8px !important;
+			font-size: 12px !important;
+			height: 30px !important;
+			line-height: 30px !important;
+		}
+
+		.detail.el-tabs .add ::v-deep .editor .ql-toolbar .ql-picker-options {
+			max-height: 200px !important;
+			overflow-y: auto !important;
+			border-radius: 6px !important;
+			box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
 		}
 
 		.detail.el-tabs .add .btn {
@@ -1125,10 +1421,36 @@
 
 		#pagination {
 			width: 100% !important;
-			padding: 20px !important;
+			padding: 20px 4vw !important;
 			background: white !important;
 			border-radius: 12px !important;
 			box-shadow: 0 2px 8px rgba(0,0,0,0.08) !important;
+			margin: 20px 0 !important;
+		}
+
+		// 触摸优化
+		.el-button:active,
+		div[style*="收藏"]:active,
+		div[style*="点击下载"]:active {
+			transform: scale(0.98) !important;
+			transition: transform 0.1s ease !important;
+		}
+
+		// 防止页面缩放
+		input, select, textarea {
+			font-size: 16px !important;
+		}
+
+		// 滚动优化
+		.detail-preview {
+			-webkit-overflow-scrolling: touch;
+		}
+
+		// 固定元素适配
+		.share_view {
+			right: 4vw !important;
+			bottom: 15% !important;
+			z-index: 999 !important;
 		}
 	}
 
@@ -1139,6 +1461,26 @@
 
 		.detail-preview .attr {
 			padding: 15px !important;
+		}
+
+		// 超小屏幕轮播图优化
+		.el-carousel {
+			height: 60vw !important;
+			max-height: 250px !important;
+			min-height: 180px !important;
+			margin: 0 0 15px 0 !important;
+		}
+
+		// 轮播图控制按钮在小屏幕上调整
+		.el-carousel ::v-deep .el-carousel__arrow {
+			width: 30px !important;
+			height: 30px !important;
+		}
+
+		// 指示器在小屏幕上调整
+		.el-carousel ::v-deep .el-carousel__indicator {
+			width: 20px !important;
+			height: 4px !important;
 		}
 
 		.detail-preview .attr .info .item:first-child {
