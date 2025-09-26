@@ -1,5 +1,5 @@
 ﻿<template>
-  <div :style="{ width: '80%', padding: '20px', margin: '10px auto', position: 'relative', background: '#fff' }">
+  <div class="exam-container">
     <div
       class="section-title"
       :style="{
@@ -8,14 +8,29 @@
         textAlign: 'center',
         background: 'url(http://codegen.caihongy.cn/20240120/777684ebe3104d3cb040057bea6e001c.png) center center/100% 100% no-repeat',
         width: '100%',
-        fontSize: '20px',
+        fontSize: '18px',
         lineHeight: '54px',
       }"
     >
       在线考试
     </div>
-    <el-table :data="tableData" style="width: 100%"
-      >c
+    <!-- 移动端卡片布局 -->
+    <div class="mobile-exam-list" v-show="isMobile">
+      <div class="exam-card" v-for="(item, index) in tableData" :key="index">
+        <div class="exam-info">
+          <h3 class="exam-name">{{ item.name }}</h3>
+          <div class="exam-details">
+            <span class="exam-time">考试时长: {{ item.time }}分钟</span>
+            <span class="exam-date">创建时间: {{ item.addtime }}</span>
+          </div>
+        </div>
+        <div class="exam-action">
+          <el-button type="success" size="medium" @click="handleExam(index, item)">开始考试</el-button>
+        </div>
+      </div>
+    </div>
+    <!-- 桌面端表格布局 -->
+    <el-table :data="tableData" style="width: 100%" v-show="!isMobile">
       <el-table-column label="在线考试名称" prop="name"> </el-table-column>
       <el-table-column label="考试时长">
         <template slot-scope="scope"> {{ scope.row.time }}分钟 </template>
@@ -40,7 +55,7 @@
       :hide-on-single-page="false"
       :layout="['prev', 'pager', 'next'].join()"
       :total="total"
-      :style="{ padding: '0', margin: '10px auto', whiteSpace: 'nowrap', color: '#333', textAlign: 'center', width: '1200px', fontWeight: '500' }"
+      :style="{ padding: '0', margin: '10px auto', whiteSpace: 'nowrap', color: '#333', textAlign: 'center', width: '100%', fontWeight: '500' }"
       @current-change="curChange"
       @prev-click="prevClick"
       @next-click="nextClick"
@@ -58,11 +73,17 @@
         pageSize: 5,
         pageSizes: [10, 20, 30, 50],
         totalPage: 1,
+        isMobile: false,
       }
     },
 
     created() {
       this.getExamList(1)
+      this.checkMobile()
+      window.addEventListener('resize', this.checkMobile)
+    },
+    beforeDestroy() {
+      window.removeEventListener('resize', this.checkMobile)
     },
     computed: {
       username() {
@@ -118,14 +139,161 @@
           },
         })
       },
+      checkMobile() {
+        this.isMobile = window.innerWidth <= 768
+      },
     },
   }
 </script>
 
 <style rel="stylesheet/scss" lang="scss" scoped>
+  .exam-container {
+    width: 90%;
+    padding: 20px;
+    margin: 10px auto;
+    position: relative;
+    background: #fff;
+    box-sizing: border-box;
+  }
+
   .section {
     width: 900px;
     margin: 0 auto;
+  }
+
+  /* 移动端卡片布局 */
+  .mobile-exam-list {
+    margin-top: 20px;
+  }
+
+  .exam-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px;
+    margin-bottom: 15px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border: 1px solid #eee;
+  }
+
+  .exam-info {
+    flex: 1;
+  }
+
+  .exam-name {
+    font-size: 16px;
+    color: #333;
+    margin: 0 0 10px 0;
+    font-weight: 500;
+  }
+
+  .exam-details {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  .exam-time, .exam-date {
+    font-size: 13px;
+    color: #666;
+  }
+
+  .exam-action {
+    flex-shrink: 0;
+    margin-left: 15px;
+  }
+
+  /* H5移动端适配 */
+  @media (max-width: 768px) {
+    .exam-container {
+      width: 100%;
+      padding: 4vw;
+      margin: 0;
+    }
+
+    .section-title {
+      font-size: 16px !important;
+      line-height: 48px !important;
+    }
+
+    .exam-card {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .exam-info {
+      width: 100%;
+      margin-bottom: 15px;
+    }
+
+    .exam-name {
+      font-size: 15px;
+    }
+
+    .exam-action {
+      width: 100%;
+      margin-left: 0;
+    }
+
+    .exam-action .el-button {
+      width: 100%;
+      min-height: 44px;
+      font-size: 16px;
+    }
+
+    /* 分页器适配 */
+    .el-pagination {
+      width: 100% !important;
+      padding: 10px 0 !important;
+      margin: 20px 0 !important;
+      text-align: center !important;
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+      min-height: 50px !important;
+    }
+
+    .el-pagination .el-pager {
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+    }
+
+    .el-pagination .btn-prev,
+    .el-pagination .btn-next,
+    .el-pagination .el-pager li {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      min-width: 40px !important;
+      min-height: 40px !important;
+      vertical-align: middle !important;
+    }
+
+    /* 触摸交互优化 */
+    .exam-card:active {
+      transform: scale(0.98);
+      transition: transform 0.1s;
+    }
+
+    .el-button:active {
+      transform: scale(0.98);
+      transition: transform 0.1s;
+    }
+
+    /* 滚动优化 */
+    .mobile-exam-list {
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* 防止缩放 */
+    input, select, textarea {
+      font-size: 16px !important;
+    }
   }
 
   #pagination.el-pagination ::v-deep .el-pagination__total {
@@ -137,6 +305,15 @@
     font-size: 13px;
     line-height: 28px;
     height: 28px;
+  }
+
+  #pagination.el-pagination ::v-deep .btn-prev,
+  #pagination.el-pagination ::v-deep .btn-next,
+  #pagination.el-pagination ::v-deep .el-pager li {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    vertical-align: middle !important;
   }
 
   #pagination.el-pagination ::v-deep .btn-prev {

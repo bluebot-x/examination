@@ -44,10 +44,10 @@
 								:value="option.code">
 							</el-option>
 						</el-select>
-						<el-input style="width: 400px;" v-if="item.type == 3" v-model="item.myanswer"
+						<el-input class="mobile-input" v-if="item.type == 3" v-model="item.myanswer"
 							placeholder="请输入答案"></el-input>
-						<el-input style="width: 400px;" v-if="item.type == 4" v-model="item.myanswer" type="textarea"
-							placeholder="请输入答案"></el-input>
+						<el-input class="mobile-textarea" v-if="item.type == 4" v-model="item.myanswer" type="textarea"
+							placeholder="请输入答案" :rows="3"></el-input>
 					</div>
 					<div v-if="isSubmit">
 						<div class="question-title">填写答案：
@@ -220,33 +220,130 @@
 
 <style rel="stylesheet/scss" lang="scss" scoped>
 	.top-content {
-		height: 80px;
+		height: auto;
+		min-height: 60px;
 		width: 100%;
 		background-color: #409EFF;
 		display: flex;
+		flex-wrap: wrap;
 		justify-content: space-between;
+		align-items: center;
+		padding: 10px;
+		box-sizing: border-box;
 	}
 	.top-content-left, .top-content-center, .top-content-right {
-		font-size: 18px;
-		line-height: 80px;
+		font-size: 14px;
+		line-height: 1.4;
 		color: #fff;
+		padding: 5px;
 	}
 	.top-content-left {
-		padding-left: 20px;
+		flex: 1;
+		min-width: 200px;
+	}
+	.top-content-center {
+		flex: 2;
+		text-align: center;
+		min-width: 180px;
 	}
 	.top-content-right {
-		padding-right: 20px;
+		flex-shrink: 0;
 	}
 	.question-content {
-		width: 90%;
+		width: 95%;
 		margin: 0 auto;
-		margin-top: 30px;
+		margin-top: 20px;
 		border-bottom: 1px solid #eee;
+		padding: 0 2.5vw;
+		box-sizing: border-box;
 	}
 	.question-content:last-of-type {
 		border: none;
 	}
 	.question-title, .question-answer, .question-btn {
-		padding: 20px 0;
+		padding: 15px 0;
+	}
+
+	/* H5移动端适配 */
+	@media (max-width: 768px) {
+		.top-content {
+			flex-direction: column;
+			gap: 8px;
+			padding: 15px 4vw;
+		}
+		.top-content-left, .top-content-center, .top-content-right {
+			font-size: 13px;
+			width: 100%;
+			text-align: center;
+		}
+		.top-content-left {
+			order: 1;
+		}
+		.top-content-center {
+			order: 2;
+		}
+		.top-content-right {
+			order: 3;
+		}
+		.question-content {
+			width: 100%;
+			margin-top: 15px;
+			padding: 0 4vw;
+		}
+		.question-title {
+			font-size: 15px;
+			line-height: 1.5;
+		}
+
+		/* 表单控件适配 */
+		.el-select {
+			width: 100% !important;
+			max-width: none !important;
+		}
+		.mobile-input {
+			width: 100% !important;
+		}
+		.mobile-textarea {
+			width: 100% !important;
+		}
+
+		/* 按钮适配 */
+		.el-button {
+			min-height: 44px !important;
+			padding: 12px 20px !important;
+			font-size: 14px !important;
+		}
+
+		/* 卡片适配 */
+		.el-card {
+			width: 100% !important;
+			margin: 10px 4vw !important;
+		}
+
+		/* 标签适配 */
+		.el-tag {
+			margin: 2px !important;
+			font-size: 12px !important;
+		}
+
+		/* 触摸交互优化 */
+		.el-select .el-input .el-select__caret {
+			font-size: 16px !important;
+		}
+
+		.el-button:active {
+			transform: scale(0.98);
+			transition: transform 0.1s;
+		}
+
+		/* 滚动优化 */
+		.question-content {
+			-webkit-overflow-scrolling: touch;
+		}
+
+		/* 防止缩放 */
+		input, select, textarea {
+			font-size: 16px !important;
+		}
 	}
 </style>

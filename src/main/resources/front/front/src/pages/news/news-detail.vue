@@ -1,12 +1,12 @@
 ﻿<template>
-	<div :style='{"width":"100%","margin":"0 auto","position":"relative","background":"none"}'>
-	<el-button :style='{"border":"0","cursor":"pointer","padding":"0 10px","margin":"0 auto 10px","outline":"none","color":"#fff","borderRadius":"10px","background":"#FE6917","width":"40%","lineHeight":"40px","fontSize":"14px","height":"40px"}' type="warning" size="mini" @click="backClick" class="el-icon-back">返回</el-button>
-	<div :style='{"width":"100%"}'>
-		<div :style='{"width":"80%","margin":"0 auto","background":"url(http://codegen.caihongy.cn/20240120/777684ebe3104d3cb040057bea6e001c.png) center center/100% 100% no-repeat","height":"60px"}'>
-			<div :style='{"margin":"10px 0","fontSize":"20px","lineHeight":"60px","color":"#fff","textAlign":"center","background":"none"}'>通知公告</div>
+	<div class="news-detail-container" :style='{"width":"100%","margin":"0 auto","position":"relative","background":"none"}'>
+	<el-button :style='{"border":"0","cursor":"pointer","padding":"0 10px","margin":"0 auto 10px","outline":"none","color":"#fff","borderRadius":"10px","background":"#FE6917","width":"40%","lineHeight":"40px","fontSize":"14px","height":"40px"}' type="warning" size="mini" @click="backClick" class="el-icon-back back-btn">返回</el-button>
+	<div class="detail-wrapper" :style='{"width":"100%"}'>
+		<div class="detail-header" :style='{"margin":"0 auto","background":"url(http://codegen.caihongy.cn/20240120/777684ebe3104d3cb040057bea6e001c.png) center center/100% 100% no-repeat","height":"60px"}'>
+			<div class="header-title" :style='{"margin":"10px 0","fontSize":"20px","lineHeight":"60px","color":"#fff","textAlign":"center","background":"none"}'>通知公告</div>
 		</div>
-		<div :style='{"padding":"20px","margin":"20px auto 0","flexWrap":"wrap","background":"#fff","display":"flex","width":"60%","position":"relative"}'>
-			<div  :style='{"width":"100%","lineHeight":"40px","fontSize":"18px","color":"#000","textAlign":"center","fontWeight":"bold"}'>{{detail.title}}</div>
+		<div class="detail-content" :style='{"padding":"20px","margin":"20px auto 0","flexWrap":"wrap","background":"#fff","display":"flex","position":"relative"}'>
+			<div class="content-title" :style='{"width":"100%","lineHeight":"40px","fontSize":"18px","color":"#000","textAlign":"center","fontWeight":"bold"}'>{{detail.title}}</div>
 			
 			<div :style='{"width":"50%","alignItems":"center","justifyContent":"flex-start","display":"flex"}'>
 			  <div :style='{"padding":"0 5px 0 0"}'>
@@ -327,5 +327,131 @@
 		align-items: center;
 		justify-content: space-between;
 		padding: 0 40px;
+	}
+
+	/* H5移动端适配 */
+	@media (max-width: 768px) {
+		.news-detail-container {
+			width: 100% !important;
+			padding: 4vw !important;
+			margin: 0 !important;
+		}
+
+		.back-btn {
+			width: 120px !important;
+			min-height: 44px !important;
+			font-size: 16px !important;
+			margin: 0 0 15px 0 !important;
+		}
+
+		.detail-wrapper {
+			width: 100% !important;
+		}
+
+		.detail-header {
+			width: 100% !important;
+			margin: 0 !important;
+			height: 50px !important;
+		}
+
+		.header-title {
+			font-size: 18px !important;
+			line-height: 50px !important;
+		}
+
+		.detail-content {
+			width: 100% !important;
+			padding: 16px !important;
+			margin: 15px 0 0 0 !important;
+			border-radius: 12px !important;
+		}
+
+		.content-title {
+			font-size: 16px !important;
+			line-height: 1.4 !important;
+			text-align: left !important;
+			margin-bottom: 15px !important;
+		}
+
+		/* 元信息适配 */
+		.detail-content > div[style*="width:50%"] {
+			width: 100% !important;
+			flex-direction: column !important;
+			align-items: flex-start !important;
+			gap: 10px !important;
+			margin-bottom: 15px !important;
+		}
+
+		.detail-content > div[style*="width:50%"] > div {
+			padding: 0 !important;
+			font-size: 12px !important;
+			display: flex !important;
+			align-items: center !important;
+		}
+
+		/* 操作按钮适配 */
+		.operate {
+			width: 100% !important;
+			padding: 15px 0 !important;
+			flex-direction: column !important;
+			gap: 10px !important;
+		}
+
+		.operate > div {
+			width: 100% !important;
+			margin: 0 !important;
+			padding: 12px 20px !important;
+			min-height: 44px !important;
+			font-size: 16px !important;
+		}
+
+		/* 内容区域适配 */
+		.content-detail {
+			font-size: 15px !important;
+			line-height: 1.6 !important;
+			padding: 0 !important;
+		}
+
+		.content-detail ::v-deep img {
+			max-width: 100% !important;
+			height: auto !important;
+		}
+
+		.content-detail ::v-deep p {
+			margin: 10px 0 !important;
+			line-height: 1.6 !important;
+		}
+
+		/* 导航按钮适配 */
+		.detail-wrapper > div[style*="width:60%"]:last-child {
+			width: 100% !important;
+			padding: 15px 4vw !important;
+			margin: 15px 0 !important;
+			flex-direction: column !important;
+			gap: 10px !important;
+		}
+
+		.detail-wrapper > div[style*="width:60%"]:last-child > div {
+			width: 100% !important;
+			margin: 0 !important;
+			padding: 12px 20px !important;
+			text-align: center !important;
+			min-height: 44px !important;
+			line-height: 1.4 !important;
+			font-size: 14px !important;
+		}
+
+		/* 触摸交互优化 */
+		.el-button:active,
+		.operate > div:active,
+		.detail-wrapper > div:last-child > div:active {
+			transform: scale(0.98);
+			transition: transform 0.1s;
+		}
+
+		/* 防止输入缩放 */
+		input, select, textarea {
+			font-size: 16px !important;
+		}
 	}
 </style>
